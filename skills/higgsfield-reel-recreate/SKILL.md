@@ -1,21 +1,24 @@
 ---
 name: higgsfield-reel-recreate
-description: "Recreate a reference reel (an Instagram / TikTok edit, a car or product video someone else made) with the USER'S OWN subject — their car, product, object — so it looks exactly like the real thing. Keyframe-first: break the reel into a shot list, generate one identity-checked still per unique angle with GPT Image 2.6 (~1 credit each), animate each still as a short Seedance 2.5 clip (start_image, optional end_image), then cut the clips to the reel's exact timing and lay the original audio on with the platform sting removed. Use when the user says 'recreate this reel with my car', 'same edit but my product', 'replicate this video with my car', 'copy this video but use my photos', or uploads a reference video plus photos of their own subject. Also use before reaching for Genjutsu object replacement on a reel whose subject must stay true to real photos."
+description: "Recreate a reference reel (an Instagram / TikTok edit, a car or product video someone else made) with the USER'S OWN subject — their car, product, object — so it looks exactly like the real thing while keeping the reel's own cuts, transitions, motion and grade. Default: edit the original with Seedance 2.5 video_edit in short segments, run a repair pass for small parts (lights, calipers, plates), then DTW re-time onto the original's frames and lay the original audio on with the platform sting removed. Fallback when there is no usable footage: keyframe stills (GPT Image 2.6) animated as Seedance 2.5 start-frame clips. Use when the user says 'recreate this reel with my car', 'same edit but my product', 'replicate this video with my car', 'copy this video but use my photos', or uploads a reference video plus photos of their own subject. Also use before reaching for Genjutsu object replacement on a reel whose subject must stay true to real photos."
 user-invocable: true
 metadata:
   tags: [higgsfield, reel, recreate, remake, car, vehicle, product, keyframe, start-image, seedance-2-5, gpt-image-2-6, identity, edit, shot-list]
-  version: 1.0.0
+  version: 1.1.0
   updated: 2026-12-11
   parent: higgsfield
 ---
 
-# Higgsfield Reel Recreate — Your Subject, Their Edit, Keyframe-First
+# Higgsfield Reel Recreate — Your Subject, Their Edit
 
 ## QUICK FACTS
 *Routing aids — read the linked sections for the full rules. Evidence is one field run (2026-12-11, a 12.3s parking-garage car reel); treat every number as a single observation.*
 - **"Use my car" means the real car, exactly.** Identity is the deliverable; the edit is secondary. Never spend on a lane that keeps the reference subject's hardware [→](#the-identity-rule)
 - **Do not use Genjutsu `hf_mult_replace_object` for a subject that must match real photos** — it recolours the source subject and keeps its wheels, body kit, lights and plate (field failure, 156 credits) [→](#why-not-object-replacement)
-- Order: shot list → identity profile → **stills first** (GPT Image 2.6, ~1 credit each) → review → **one** test clip → the rest → edit [→](#the-pipeline)
+- **"Replicate the reel" means ITS cuts, transitions, motion and grade.** Default lane: Seedance 2.5 `video_edit` on the cleaned original, in ≤6s segments, then a repair pass, then a DTW re-time onto the original's frames. Rebuilding from new clips came out fake and was rejected [→](#lane-a--edit-the-original-default)
+- Edit passes keep the source car's small parts (DRL colour, calipers, plates). Fix them with a short repair pass, never by re-prompting the swap (that made things worse) [→](#lane-a--edit-the-original-default)
+- The car's **actual** plate setup is part of identity: no front plate means a bare bumper. Never use "a plain black plate panel" for the front [→](#the-identity-rule)
+- Lane B (rebuild from stills) is only for when no usable reference footage exists. Order: shot list → identity profile → **stills first** (GPT Image 2.6, ~1 credit each) → review → **one** test clip → the rest → edit [→](#the-pipeline)
 - A still is image 1 = a guide frame from the reel (angle and light only, "ignore the car in it"), images 2–N = the user's photos [→](#step-3--keyframe-stills)
 - Clips: Seedance 2.5 `omni_reference`, `start_image` = the still's **job id**, 2 identity photos as `image_references`, prompt = motion and camera only [→](#step-4--animate)
 - Merge neighbouring angles into one clip with `start_image` + `end_image`; take micro-shots from a clip's tail — fewer clips, same coverage [→](#merging-angles)
@@ -42,18 +45,64 @@ Neighbouring jobs:
 
 1. **The subject is the user's, exactly.** Paint, trim colour, wheel design and finish, caliper
    colour, light signatures (DRL colour, tail-light shape), body kit (or none), exhaust layout.
-2. **Privacy edits are standing orders, not one-offs.** If the user asks once to hide plates or
+2. **Copy the car's real plate setup.** If it has no front plate, the front is a bare bumper with
+   the intake open. "Block my plates" means hide the plates the car actually has. It does **not**
+   mean adding a black plate cover where there is no plate. A 2026-12-11 run added a front plate
+   cover and the user rejected it.
+3. **Privacy edits are standing orders, not one-offs.** If the user asks once to hide plates or
    remove a dealer sticker or badge, do it in every still and every clip from then on. Say it in
    the prompt ("a plain black plate panel with no text"; "no stickers on the body"). Then check
    for it at review.
-3. **Write the identity in fixed words, and use the same words in every prompt.** Small details
+4. **Write the identity in fixed words, and use the same words in every prompt.** Small details
    get dropped unless they are named, even when they are visible in a reference. Describe what
    you see; do not use brand or model names (the Seedance linter flags them).
-4. **Pick the reference photos per view.** Front shots get front photos and rear shots get rear
+5. **Pick the reference photos per view.** Front shots get front photos and rear shots get rear
    photos. Clean cutouts on a plain background work best. Leave out any photo that shows
    something the user wants removed, such as a dealer sticker or a real plate.
-5. **Save the subject as an Element** (`elements_create`, category prop) so the photo set and
+6. **Save the subject as an Element** (`elements_create`, category prop) so the photo set and
    the description outlive the session.
+
+## Lane A — edit the original (default)
+
+Field run 2026-12-11. The user rejected a rebuilt reel ("looks nothing like the reel… fake
+looking") and accepted this lane.
+
+1. **Clean the original.** Use `delogo` on the overlays and cut before the end card (Step 1).
+2. **Segment it.** Use segments of up to about 6s, cut at shot boundaries, with a 1s freeze-frame
+   pad at the end (`-ss A -t D -i src -vf tpad=stop_mode=clone:stop_duration=1`). Put `-t`
+   before `-i`, otherwise the pad is cut off. The output drops about 0.1–0.3s of the input, so the
+   pad protects the last shot.
+3. **Swap pass.** Seedance 2.5 `mode: video_edit`, with 1 `video_references` (the segment) and
+   6 `image_references` (front 3/4, head-on, headlight and wheel, rear 3/4, tail light, rear
+   wheel). Set `duration` to the padded length, rounded up. The prompt says: "replace the car with
+   @Image 1–6 … keep every cut and its timing, camera move, motion blur, garage, lighting, colour
+   grade". It then lists the new parts.
+4. **Repair pass.** Run a second `video_edit` on the swap job (pass its **job id** as
+   `video_references`) with 3 close-up refs. It lists only what is still wrong: DRL colour,
+   calipers, front bumper bare (or the real plate setup), rear plate blacked out. Re-prompting the
+   swap instead of doing this brought yellow DRLs back and flipped one shot to the rear.
+5. **Strip pass for stubborn shots.** A plate that survives in several front shots gets one fix:
+   concatenate those slots into a single ≥4s strip, run a focused repair, and splice the result
+   back.
+6. **Re-time with DTW.** Map every original frame (30 fps) to its best swapped frame (24 fps).
+   Use features that ignore colour (gradient magnitude, 36×64), let the edit advance 0–2 frames
+   per step, and search the whole segment. The model drifts. It held a far shot too long and
+   swallowed the next one, and it replaced a fisheye shot with an extended wheel shot. A
+   side-by-side contact sheet against the original catches all of this.
+7. **Post fixes (free).**
+   - Leftover yellow DRLs: `huesaturation=colors=y:saturation=-1`.
+   - A red caliper in a wheel-only shot: `huesaturation=colors=r:hue=-120`, scoped with `enable=`.
+   - Lost fisheye: `lenscorrection` + a circular `geq` mask.
+   - Ghosted or garbage frames: rebuild them from clean neighbours (a blurred crossfade whip).
+   - Where a repair pass over-colours something (a wheel glowing blue), take that slot from the
+     swap pass.
+   - Do not put `tmix` with `enable=` in a `gbrp` chain. It produced green frames and dropped
+     two frames.
+8. **Audio and checks.** Lay the original song on, trimmed and faded. Then build a full contact
+   sheet against the original and crop every risk zone (plates, lights, calipers).
+
+**Cost in the field (720p):** 4s segment ≈ 30 credits per pass and 6s ≈ 44. The 12.3s reel
+took 3 segments × 2 passes plus a strip pass ≈ 270 credits after tests.
 
 ## Why not object replacement
 
@@ -68,6 +117,10 @@ reference car of a different spec. Here is what it returned:
 Object replacement edits the source pixels. It does **not** rebuild the subject from your photos.
 It suits "same object, different colour or product label". It does not suit "this exact real
 object".
+
+## Lane B — rebuild from stills (only without usable footage)
+
+The 2026-12-11 run built a reel this way first. Each clip held the car's identity, but the reel came out clean, static and CG-looking next to the moody, fast original, and the user rejected it. Use this lane only when there is no reference footage to edit.
 
 ## The pipeline
 

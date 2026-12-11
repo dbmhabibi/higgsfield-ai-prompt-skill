@@ -3,6 +3,14 @@
 > **2026-11-16: this project is no longer maintained and the repo is archived.** v3.42.0 below
 > is the final release. See the notice at the top of the README.
 
+## Fork maintenance — 2026-12-11 higgsfield-reel-recreate 1.1.0 (no new version)
+
+The default lane is now **edit the original reel**: Seedance 2.5 `video_edit` in segments, then
+a repair pass, a strip pass for stubborn shots, a DTW re-time onto the original frames, and free
+post fixes. The user rejected the rebuilt-from-stills reel as fake and not matching. That lane is
+now a fallback for when no footage exists. New identity rule: copy the car's real plate setup
+(no front plate means a bare bumper, never a plate cover).
+
 ## Fork maintenance — 2026-12-11 new sub-skill: higgsfield-reel-recreate (no new version)
 
 **New sub-skill `skills/higgsfield-reel-recreate/SKILL.md`**: recreate a reference reel with

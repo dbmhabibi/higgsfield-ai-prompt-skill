@@ -639,11 +639,13 @@ anchors instead of archaeology. Link format: `path#anchor`.
 
 ## skills/higgsfield-reel-recreate/SKILL.md
 
-- [Higgsfield Reel Recreate — Your Subject, Their Edit, Keyframe-First](skills/higgsfield-reel-recreate/SKILL.md#higgsfield-reel-recreate--your-subject-their-edit-keyframe-first)
+- [Higgsfield Reel Recreate — Your Subject, Their Edit](skills/higgsfield-reel-recreate/SKILL.md#higgsfield-reel-recreate--your-subject-their-edit)
   - [QUICK FACTS](skills/higgsfield-reel-recreate/SKILL.md#quick-facts)
   - [What this sub-skill is for](skills/higgsfield-reel-recreate/SKILL.md#what-this-sub-skill-is-for)
   - [The identity rule](skills/higgsfield-reel-recreate/SKILL.md#the-identity-rule)
+  - [Lane A — edit the original (default)](skills/higgsfield-reel-recreate/SKILL.md#lane-a--edit-the-original-default)
   - [Why not object replacement](skills/higgsfield-reel-recreate/SKILL.md#why-not-object-replacement)
+  - [Lane B — rebuild from stills (only without usable footage)](skills/higgsfield-reel-recreate/SKILL.md#lane-b--rebuild-from-stills-only-without-usable-footage)
   - [The pipeline](skills/higgsfield-reel-recreate/SKILL.md#the-pipeline)
   - [Step 1 — Take the reel apart](skills/higgsfield-reel-recreate/SKILL.md#step-1--take-the-reel-apart)
   - [Step 2 — Identity profile](skills/higgsfield-reel-recreate/SKILL.md#step-2--identity-profile)
