@@ -106,6 +106,11 @@ one shot.
      16, Kling 4.0 `video-edit` 45, Seedance 2.5 `video_edit` 1080p 80.
    - With 20 jobs submitted at once, Kling worked through them as a queue and took about 20+
      minutes in all.
+   - Kling sometimes reframes a shot. In the field run, 2 of 21 shots came back as a generic
+     front 3/4 or a wider view instead of the source's tilted look-up and wheel close-up. Check
+     every shot at start, middle and end against the original. Redo a reframed shot with
+     Gemini Omni Flash 1.2 `edit` at 1080p (13 credits per 4s); it held the source camera in
+     both cases.
 6. **Conform on the original's frames.**
    - Place each shot on its own frame range. Time-scale it to fit (`setpts`), then go 24→30 fps
      with `minterpolate` (mci).
