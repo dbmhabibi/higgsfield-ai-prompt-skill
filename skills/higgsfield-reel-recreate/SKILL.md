@@ -4,7 +4,7 @@ description: "Recreate a reference reel (an Instagram / TikTok edit, a car or pr
 user-invocable: true
 metadata:
   tags: [higgsfield, reel, recreate, remake, car, vehicle, product, keyframe, start-image, seedance-2-5, gpt-image-2-6, identity, edit, shot-list]
-  version: 1.1.0
+  version: 1.1.1
   updated: 2026-12-11
   parent: higgsfield
 ---
@@ -84,7 +84,20 @@ looking") and accepted this lane.
 5. **Strip pass for stubborn shots.** A plate that survives in several front shots gets one fix:
    concatenate those slots into a single ≥4s strip, run a focused repair, and splice the result
    back.
-6. **Re-time with DTW.** Map every original frame (30 fps) to its best swapped frame (24 fps).
+6. **Re-time per SHOT, not per frame.** Do **not** play a frame-by-frame DTW map. It repeats and
+   skips frames inside shots, and forcing 24 fps output onto a 30 fps timeline adds judder. The
+   user called the result "laggy and choppy".
+   - Use DTW only to find each shot's swapped-frame range, then play that range at **one constant
+     speed** in native **24 fps**, cutting on the original's cut times.
+   - A slot that needs more than 2% stretch gets `minterpolate` (mci). Never duplicate frames.
+   - Render with a +3 frame margin and cut to the exact count with `-frames:v`, otherwise every
+     shot ends on a repeated frame.
+   - Afterwards, count near-duplicate consecutive frames (mean abs diff < 0.3 at 90×160); there
+     should be close to none.
+   - Keep any repair blur to 4 frames or fewer. A 0.5s blur reads as "blurry for no reason".
+   - Add a light `unsharp` to the final output.
+
+   How the DTW match itself works: map every original frame (30 fps) to its best swapped frame (24 fps).
    Use features that ignore colour (gradient magnitude, 36×64), let the edit advance 0–2 frames
    per step, and search the whole segment. The model drifts. It held a far shot too long and
    swallowed the next one, and it replaced a fisheye shot with an extended wheel shot. A
