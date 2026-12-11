@@ -482,15 +482,17 @@ def emit_markdown(spec: dict) -> str:
                           for k, v in m["media_roles"].items()) or "—"
         cons = "; ".join(
             (f"{c['param']}={c['value']} forbids "
-             + ", ".join(f"{p} {'/'.join(vals)}" for p, vals in c["forbids"].items()))
+             + ", ".join(f"{p} {'/'.join(map(str, vals))}" for p, vals in c["forbids"].items()))
             if "forbids" in c else
             (f"{c['param']}={c['value']} requires "
              + ", ".join(f"{p}={v}" for p, v in c["requires"].items()))
             for c in m["constraints"]) or "—"
         lines.append(
             f"| {m['name']} | {ident} | {_fmt_duration(m['duration'])} "
-            f"| {', '.join(m['resolutions']) or '—'} | {', '.join(m['modes']) or '—'} "
-            f"| {', '.join(m['aspect_ratios']) or '—'} | {roles} | {cons} |")
+            # map(str): an enum can be numeric (trellis_2_image_to_3d resolution 512/1024/1536)
+            f"| {', '.join(map(str, m['resolutions'])) or '—'} "
+            f"| {', '.join(map(str, m['modes'])) or '—'} "
+            f"| {', '.join(map(str, m['aspect_ratios'])) or '—'} | {roles} | {cons} |")
     otype = spec["models"][0]["output_type"] if spec["models"] else "video"
     stem = _OUTPUT_NAMES.get(otype, _OUTPUT_NAMES["video"])[1][:-len(".json")]
     lines += [

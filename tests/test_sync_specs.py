@@ -340,3 +340,18 @@ def test_a_fake_snapshot_cannot_prove_a_tombstone(tmp_path, fake):
 
 def test_every_committed_snapshot_is_a_well_formed_dump():
     assert sync_specs.malformed_snapshots() == {}
+
+
+def test_markdown_renders_numeric_enums():
+    """A numeric enum (trellis_2_image_to_3d resolution 512/1024/1536, seen
+    2026-12-11) must render in the table, not crash emit_markdown."""
+    spec = {"snapshot_date": "2026-12-11", "snapshot_file": "x.json", "models": [{
+        "id": "num_model", "name": "Num", "aliases": [], "output_type": "3d",
+        "duration": None, "resolutions": [512, 1024], "modes": [],
+        "aspect_ratios": [], "media_roles": {},
+        "constraints": [{"param": "mode", "value": "fast",
+                         "forbids": {"resolution": [1024]}}],
+    }]}
+    md = sync_specs.emit_markdown(spec)
+    assert "| 512, 1024 |" in md
+    assert "forbids resolution 1024" in md

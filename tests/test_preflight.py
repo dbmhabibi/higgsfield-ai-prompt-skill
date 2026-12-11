@@ -377,7 +377,7 @@ def test_entry_without_rules_key_is_not_rules_on_record(tmp_path):
     assert rep.rules_on_record is False and rep.verdict() == "UNCHECKED"
 
 
-@pytest.mark.parametrize("model", ["z_image", "clipify", "recraft_v4_1", "sonilo_music"])
+@pytest.mark.parametrize("model", ["z_image", "hunyuan3d_v3_1_text_to_3d", "recraft_v4_1", "sonilo_music"])  # clipify retired 2026-12-11
 def test_media_on_a_model_that_accepts_none_fails(model):
     r = run("--model", model, "--media", "image_references=5",
             "--media", "video_references=2", "--strict")

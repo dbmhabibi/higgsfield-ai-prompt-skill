@@ -227,7 +227,7 @@ def test_malformed_membership_entry_is_a_usage_error(tmp_path, bad):
 def test_committed_membership_entries_carry_type_and_reason():
     members = [e for e in xc.load_allowlist() if e["kind"] in xc.MEMBERSHIP_KINDS]
     got = {(e["model"], e["kind"], e["type"]) for e in members}
-    assert {("depth_anything_video", "cli-only", "video"), ("fps_boost", "cli-only", "video"),
+    assert {("gemini_omni", "cli-only", "video"), ("autosprite", "cli-only", "image"),
             ("sync_so", "snapshot-only", "video"), ("soul_2", "snapshot-only", "image"),
             ("nano_banana_flash", "cli-only", "image")} <= got
     for e in members:

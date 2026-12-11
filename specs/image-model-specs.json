@@ -3,118 +3,203 @@
   "models": [
     {
       "aliases": [],
-      "aspect_ratios": [],
+      "aspect_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
       "constraints": [],
       "duration": null,
-      "id": "autosprite",
+      "id": "3d_jutsu_angles",
       "media_roles": {
         "medias": [
-          "image"
+          "image_references"
         ]
       },
       "modes": [],
-      "name": "AutoSprite Animation",
+      "name": "3D Jutsu Angles",
       "output_type": "image",
       "params": [
         {
-          "default": "idle",
-          "description": "Animation preset. Use 'custom' with prompt and name for a custom animation.",
-          "name": "kind",
+          "default": "2k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
           "options": [
-            "idle",
-            "walk",
-            "run",
-            "attack",
-            "jump",
-            "custom",
-            "iso_idle_up",
-            "iso_idle_northeast",
-            "iso_idle_right",
-            "iso_idle_southeast",
-            "iso_idle_down",
-            "iso_walk_up",
-            "iso_walk_northeast",
-            "iso_walk_right",
-            "iso_walk_southeast",
-            "iso_walk_down",
-            "iso_run_up",
-            "iso_run_northeast",
-            "iso_run_right",
-            "iso_run_southeast",
-            "iso_run_down",
-            "iso_jump_up",
-            "iso_jump_northeast",
-            "iso_jump_right",
-            "iso_jump_southeast",
-            "iso_jump_down"
+            "1k",
+            "1.5k",
+            "2k"
           ],
           "required": "optional",
           "type": "string"
         },
         {
-          "description": "Custom animation name. Required only when kind is 'custom'.",
-          "name": "name",
+          "description": "Optional output width stored with the generation. Whole number.",
+          "min": 1,
+          "name": "width",
+          "nullable": true,
           "required": "optional",
-          "type": "string"
+          "type": "number"
         },
         {
-          "default": "turbo",
-          "description": "Generation quality/cost tier. 'turbo' is fastest and cheapest; 'max' is highest cost.",
-          "name": "video_tier",
+          "description": "Optional output height stored with the generation. Whole number.",
+          "min": 1,
+          "name": "height",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": false,
+          "description": "Remove the background from the generated image.",
+          "name": "remove_bg",
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Treat the request as an inpaint/edit of the reference image(s) instead of a fresh generation.",
+          "name": "is_inpaint",
+          "required": "optional",
+          "type": "bool"
+        }
+      ],
+      "provider": "Bytedance",
+      "resolutions": [
+        "1k",
+        "1.5k",
+        "2k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "21:9",
+        "27:16",
+        "16:27",
+        "9:8",
+        "8:9",
+        "4:5",
+        "5:4"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "auto",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "GPT Image 2.6",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "medium",
+          "description": "Rendering quality.",
+          "name": "quality",
           "options": [
-            "turbo",
-            "pro",
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
             "max"
           ],
           "required": "optional",
           "type": "string"
         },
         {
-          "default": 25,
-          "description": "Number of frames in the sprite sheet.",
-          "max": 64,
-          "min": 2,
-          "name": "frame_count",
-          "required": "optional",
-          "type": "number"
-        },
-        {
-          "default": 256,
-          "description": "Frame width/height in pixels.",
-          "max": 512,
-          "min": 32,
-          "name": "frame_size",
-          "required": "optional",
-          "type": "number"
-        },
-        {
-          "default": "default",
-          "description": "Background removal mode.",
-          "name": "remove_bg",
+          "default": "1k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
           "options": [
-            "default",
-            "ultra"
+            "1k",
+            "2k",
+            "4k"
           ],
           "required": "optional",
           "type": "string"
         },
         {
-          "default": false,
-          "description": "Generate sound effects when available. Adds cost.",
-          "name": "with_sound",
+          "description": "Background handling. Omit to keep the model default.",
+          "name": "background",
+          "nullable": true,
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
           "required": "optional",
-          "type": "bool"
+          "type": "string"
         },
         {
-          "default": true,
-          "description": "Whether the source character is humanoid.",
-          "name": "is_humanoid",
+          "default": 1,
+          "description": "Number of outputs. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
           "required": "optional",
-          "type": "bool"
+          "type": "number"
+        },
+        {
+          "default": "png",
+          "description": "Output file format. SVG does not accept reference images.",
+          "name": "output_format",
+          "options": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif",
+            "svg"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "WIDTHxHEIGHT or auto. GIF defaults to 288x288; dimensions must divide by 16.",
+          "name": "size",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "GIF only. Defaults to 9. Whole number.",
+          "max": 64,
+          "min": 2,
+          "name": "frame_count",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "GIF only. Frame duration in milliseconds; defaults to 200. Whole number.",
+          "max": 2000,
+          "min": 20,
+          "name": "frame_duration_ms",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
         }
       ],
-      "provider": "Higgsfield",
-      "resolutions": []
+      "provider": "OpenAI",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
     },
     {
       "aliases": [],
@@ -209,6 +294,133 @@
         "4:3",
         "3:4",
         "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "cinematic_studio_image",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Cinematic Studio Image",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Camera model preset id selecting the virtual camera body.",
+          "name": "camera_model_id",
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "Camera lens preset id selecting the lens type.",
+          "name": "camera_lens_id",
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "Focal length preset id controlling field of view and perspective.",
+          "name": "camera_focal_length_id",
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "Optional aperture preset id controlling depth of field.",
+          "name": "camera_aperture_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "21:9",
+        "9:21"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "cinematic_studio_soul_cast",
+      "media_roles": {},
+      "modes": [],
+      "name": "Cinematic Studio Soul Cast",
+      "output_type": "image",
+      "params": [
+        {
+          "default": 50,
+          "description": "Generation budget controlling the amount of compute spent. Whole number.",
+          "name": "budget",
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9",
+        "9:21"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "cinematic_studio_soul_location",
+      "media_roles": {},
+      "modes": [],
+      "name": "Cinematic Studio Soul Location",
+      "output_type": "image",
+      "params": [],
+      "provider": "",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
         "9:16"
       ],
       "constraints": [],
@@ -270,7 +482,7 @@
       "params": [
         {
           "default": 0,
-          "description": "Pixels to expand at the top of the image; a negative value crops the top by that many pixels instead.",
+          "description": "Pixels to expand at the top of the image; a negative value crops the top by that many pixels instead. Whole number.",
           "max": 2048,
           "min": -8192,
           "name": "expand_top",
@@ -279,7 +491,7 @@
         },
         {
           "default": 0,
-          "description": "Pixels to expand at the bottom of the image; a negative value crops the bottom by that many pixels instead.",
+          "description": "Pixels to expand at the bottom of the image; a negative value crops the bottom by that many pixels instead. Whole number.",
           "max": 2048,
           "min": -8192,
           "name": "expand_bottom",
@@ -288,7 +500,7 @@
         },
         {
           "default": 0,
-          "description": "Pixels to expand on the left of the image; a negative value crops the left by that many pixels instead.",
+          "description": "Pixels to expand on the left of the image; a negative value crops the left by that many pixels instead. Whole number.",
           "max": 2048,
           "min": -8192,
           "name": "expand_left",
@@ -297,7 +509,7 @@
         },
         {
           "default": 0,
-          "description": "Pixels to expand on the right of the image; a negative value crops the right by that many pixels instead.",
+          "description": "Pixels to expand on the right of the image; a negative value crops the right by that many pixels instead. Whole number.",
           "max": 2048,
           "min": -8192,
           "name": "expand_right",
@@ -314,6 +526,178 @@
       ],
       "provider": "Black Forest Labs",
       "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "match_first_image",
+        "21:9",
+        "2:1",
+        "16:9",
+        "3:2",
+        "7:5",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "5:7",
+        "2:3",
+        "9:16",
+        "1:2",
+        "9:21"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "flux_3_1_image",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "mask"
+        ]
+      },
+      "modes": [
+        "fast",
+        "quality"
+      ],
+      "name": "FLUX 3.1 Image",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "quality",
+          "description": "Fast is cheaper and built for volume; quality is better at text, fine detail and many references.",
+          "name": "mode",
+          "options": [
+            "fast",
+            "quality"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "1k",
+          "description": "Output resolution class. Exact pixel dimensions depend on aspect ratio.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "jpeg",
+          "description": "Output file format.",
+          "name": "output_format",
+          "options": [
+            "jpeg",
+            "png"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Up to 32 boxes, each [top, left, bottom, right] as fractions 0-1. Use bbox to place an object, or from + src_bbox + tgt_bbox to move one. Each item is an object {id: string, desc: string, from: string, bbox: array, src_bbox: array, tgt_bbox: array}.",
+          "name": "bounding_boxes",
+          "required": "optional",
+          "type": "object_array"
+        },
+        {
+          "default": 1,
+          "description": "Number of output images to generate. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "Optional folder to place generated images in.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Black Forest Labs",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "21:9",
+        "2:1",
+        "16:9",
+        "3:2",
+        "7:5",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "5:7",
+        "2:3",
+        "9:16",
+        "1:2"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "flux_3_image",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "FLUX 3 Image",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "1k",
+          "description": "Output resolution class. Exact pixel dimensions depend on aspect ratio.",
+          "name": "resolution",
+          "options": [
+            "768sq",
+            "1k",
+            "1.5k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of output images to generate. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "Optional folder to place generated images in.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Black Forest Labs",
+      "resolutions": [
+        "768sq",
+        "1k",
+        "1.5k",
+        "2k",
+        "4k"
+      ]
     },
     {
       "aliases": [],
@@ -486,6 +870,258 @@
     {
       "aliases": [],
       "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "21:9",
+        "27:16",
+        "16:27",
+        "9:8",
+        "8:9",
+        "4:5",
+        "5:4"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "gpt_image_2_6",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "GPT Image 2.6",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "medium",
+          "description": "Rendering quality.",
+          "name": "quality",
+          "options": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "1k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Background handling. Omit to keep the model default.",
+          "name": "background",
+          "nullable": true,
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of outputs. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": "png",
+          "description": "Output file format. SVG does not accept reference images.",
+          "name": "output_format",
+          "options": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif",
+            "svg"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "WIDTHxHEIGHT or auto. GIF defaults to 288x288; dimensions must divide by 16.",
+          "name": "size",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "GIF only. Defaults to 9. Whole number.",
+          "max": 64,
+          "min": 2,
+          "name": "frame_count",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "GIF only. Frame duration in milliseconds; defaults to 200. Whole number.",
+          "max": 2000,
+          "min": 20,
+          "name": "frame_duration_ms",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "OpenAI",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "21:9",
+        "27:16",
+        "16:27",
+        "9:8",
+        "8:9",
+        "4:5",
+        "5:4"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "gpt_image_2_6_flare",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "GPT Image 2.6 Flare",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "low",
+          "description": "Rendering quality.",
+          "name": "quality",
+          "options": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "1k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Background handling. Omit to keep the model default.",
+          "name": "background",
+          "nullable": true,
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of outputs. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": "png",
+          "description": "Output file format. SVG does not accept reference images.",
+          "name": "output_format",
+          "options": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif",
+            "svg"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "WIDTHxHEIGHT or auto. GIF defaults to 288x288; dimensions must divide by 16.",
+          "name": "size",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "GIF only. Defaults to 9. Whole number.",
+          "max": 64,
+          "min": 2,
+          "name": "frame_count",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "GIF only. Frame duration in milliseconds; defaults to 200. Whole number.",
+          "max": 2000,
+          "min": 20,
+          "name": "frame_duration_ms",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "OpenAI",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
         "1:1",
         "auto",
         "1:2",
@@ -599,6 +1235,370 @@
     {
       "aliases": [],
       "aspect_ratios": [
+        "auto",
+        "1:1",
+        "1:2",
+        "2:1",
+        "2:3",
+        "3:2",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "5:8",
+        "8:5",
+        "3:4",
+        "4:3",
+        "9:22",
+        "22:9",
+        "9:23",
+        "23:9",
+        "3:8",
+        "8:3",
+        "5:12",
+        "12:5",
+        "1:3",
+        "3:1"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "ideogram_4_5",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "mask"
+        ]
+      },
+      "modes": [],
+      "name": "Ideogram 4.5",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution. Masked edits use source geometry.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "high",
+          "description": "Generation quality. Very low requires a source image.",
+          "name": "quality",
+          "options": [
+            "very_low",
+            "low",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "description": "Prompt enhancement mode.",
+          "name": "magic_prompt",
+          "options": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional generation seed. Whole number.",
+          "max": 2147483647,
+          "min": 0,
+          "name": "seed",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": 1,
+          "description": "Number of images to generate. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "Ideogram",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "1:2",
+        "2:1",
+        "2:3",
+        "3:2",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "5:8",
+        "8:5",
+        "3:4",
+        "4:3",
+        "9:21",
+        "21:9",
+        "9:22",
+        "22:9",
+        "9:23",
+        "23:9",
+        "3:8",
+        "8:3",
+        "5:12",
+        "12:5",
+        "1:3",
+        "3:1"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "ideogram_4_6",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "mask"
+        ]
+      },
+      "modes": [],
+      "name": "Ideogram 4.6",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "medium",
+          "description": "Generation quality.",
+          "name": "quality",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Whole number.",
+          "max": 2147483647,
+          "min": 0,
+          "name": "seed",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": 1,
+          "description": "Number of output images. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": "2k",
+          "description": "Output resolution; masked edits retain the original canvas.",
+          "name": "resolution",
+          "options": [
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "name": "magic_prompt",
+          "options": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "name": "background",
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Ideogram",
+      "resolutions": [
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [],
+      "constraints": [],
+      "duration": null,
+      "id": "ideogram_4_6_precise_edit",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "mask"
+        ]
+      },
+      "modes": [],
+      "name": "Ideogram 4.6 Precise Edit",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "medium",
+          "description": "Generation quality.",
+          "name": "quality",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Whole number.",
+          "max": 2147483647,
+          "min": 0,
+          "name": "seed",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": 1,
+          "description": "Number of output images. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": "auto",
+          "description": "auto, none, or y_min,x_min,y_max,x_max in original pixels. Minimum edge 256px, maximum area 4096², maximum ratio 6:1. The window never reduces the source billing tier. At most 100 characters.",
+          "name": "context_window",
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Ideogram",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "1:4",
+        "1:3",
+        "1:2",
+        "9:16",
+        "10:16",
+        "2:3",
+        "3:4",
+        "4:5",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:10",
+        "16:9",
+        "2:1",
+        "3:1",
+        "4:1"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "ideogram_vector",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [
+        "simple",
+        "default"
+      ],
+      "name": "Ideogram Vector",
+      "output_type": "image",
+      "params": [
+        {
+          "description": "Generate a vector image from a prompt or vectorize one source image.",
+          "name": "operation",
+          "options": [
+            "generate",
+            "vectorize"
+          ],
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "Generate only. Defaults to medium.",
+          "name": "quality",
+          "nullable": true,
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional generation seed. Generate only. Whole number.",
+          "max": 2147483647,
+          "min": 0,
+          "name": "seed",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "Vectorize only. Defaults to default.",
+          "name": "mode",
+          "nullable": true,
+          "options": [
+            "simple",
+            "default"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of outputs. Vectorize requires 1. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "Ideogram",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
         "1:1",
         "4:3",
         "3:4",
@@ -637,6 +1637,146 @@
       "params": [],
       "provider": "",
       "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [],
+      "constraints": [],
+      "duration": null,
+      "id": "image_command",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Image Command",
+      "output_type": "image",
+      "params": [
+        {
+          "description": "The command without its slash, e.g. polish.",
+          "name": "command",
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "The command version the caller was given. A command changed since then is refused (409) instead of running a different recipe. Whole number.",
+          "min": 1,
+          "name": "command_version",
+          "required": "required",
+          "type": "number"
+        },
+        {
+          "description": "Destination folder id.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Higgsfield",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [],
+      "constraints": [],
+      "duration": null,
+      "id": "image_decompose",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [
+        "granular",
+        "standard"
+      ],
+      "name": "Image Decompose",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "granular",
+          "description": "Decomposition granularity. 'granular' = split into many fine-grained layers; 'standard' = fewer, coarser layers.",
+          "name": "mode",
+          "options": [
+            "granular",
+            "standard"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Destination folder id for the generated results.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "kling_image_4_0",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Kling Image 4.0",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "single",
+          "description": "Output mode. Only single-image mode is supported.",
+          "name": "result_type",
+          "options": [
+            "single"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "2k",
+          "description": "Output resolution.",
+          "name": "resolution",
+          "options": [
+            "2k",
+            "4k",
+            "8k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Authorized image element IDs or reference UUIDs, addressed as @element_N.",
+          "name": "kling_element_ids",
+          "required": "optional",
+          "type": "string_array"
+        }
+      ],
+      "provider": "Kling",
+      "resolutions": [
+        "2k",
+        "4k",
+        "8k"
+      ]
     },
     {
       "aliases": [],
@@ -680,6 +1820,91 @@
         "1k",
         "2k"
       ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "9:16",
+        "16:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "marketing_studio_2_image",
+      "media_roles": {
+        "medias": [
+          "input_images",
+          "product_image",
+          "character_photo",
+          "model_image"
+        ]
+      },
+      "modes": [],
+      "name": "Marketing Studio Product Shot",
+      "output_type": "image",
+      "params": [
+        {
+          "description": "Image format to generate.",
+          "name": "type",
+          "options": [
+            "product_shots",
+            "product_shots_people",
+            "poster",
+            "ads",
+            "marketplace"
+          ],
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "description": "Catalog style id from GET /marketing-studio-v2/catalog (mutually exclusive with preset_id).",
+          "name": "style_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Preset id from the preset feed, to recreate that preset (mutually exclusive with style_id).",
+          "name": "preset_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Only for type=ads|marketplace: extra creative notes. At most 5000 characters.",
+          "name": "notes",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Only for type=ads|marketplace: cast a generated person into the ad.",
+          "name": "want_person",
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "description": "Not for type=product_shots_people. A Marketing Studio brand kit id from GET /marketing-studio/brand-kits (create one with POST /marketing-studio/brand-kits, or scrape a website with POST /marketing-studio/brand-kits/fetch). The kit's name, tagline, colours, fonts and tone guide the copy and styling, and its logo and up to three key images are sent to the image model as references. The kit is copied when the job starts; later edits do not affect it.",
+          "name": "brand_kit_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional folder to place the generated image in.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Higgsfield",
+      "resolutions": []
     },
     {
       "aliases": [],
@@ -730,6 +1955,57 @@
     },
     {
       "aliases": [],
+      "aspect_ratios": [],
+      "constraints": [],
+      "duration": null,
+      "id": "minimax_h3_image",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "MiniMax H3 Image",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "4k",
+          "description": "Output resolution class: 1K, 2K or 4K.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of output images to generate (1-4). Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "Optional folder to place generated images in.",
+          "name": "folder_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "MiniMax",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
       "aspect_ratios": [
         "1:1",
         "3:2",
@@ -760,13 +2036,13 @@
       "output_type": "image",
       "params": [
         {
-          "description": "REQUIRED. Marketing Studio image style id. There is no default — calling `generate_image` with `model='ms_image'` without `style_id` returns an error. REQUIRED WORKFLOW: BEFORE calling `generate_image` with `model='ms_image'`, you MUST first call `show_marketing_studio` with `type='image_style'` and let the user pick a style. Style is the dominant creative driver for ms_image output, so silently defaulting would produce a result the user didn't ask for. Only proceed once the user has named a specific style id from the listing.",
+          "description": "REQUIRED. Marketing Studio image style id. There is no default — calling `generate_image` with `model='ms_image'` without `style_id` returns an error. Use a compatible image style already selected for this model, or obtain a selection from a currently available compatible style catalog. Do not invent an id or substitute a preset id from another Marketing Studio workflow. Only proceed with the user's selected style.",
           "name": "style_id",
           "required": "required",
           "type": "string"
         },
         {
-          "description": "Marketing Studio brand kit id. List/create via `show_marketing_studio` with `type='brand_kit'`. When set, the chosen kit's logo, images, colours, fonts, and tone are folded into the prompt. The kit must be `status: 'completed'`.",
+          "description": "Previously selected Marketing Studio brand kit id compatible with this model. When set, the chosen kit's logo, images, colours, fonts, and tone are folded into the prompt. The kit must be `status: 'completed'`.",
           "name": "brand_kit_id",
           "required": "optional",
           "type": "string"
@@ -805,7 +2081,7 @@
           "type": "number"
         },
         {
-          "description": "Up to 4 Marketing Studio product ids. List products via `show_marketing_studio` with `type='product'`. Server pre-resolves their media inputs and runs IP check before queueing.",
+          "description": "Up to 4 previously selected Marketing Studio product ids confirmed compatible with this model. Server pre-resolves their media inputs and runs IP check before queueing.",
           "max": 4,
           "name": "product_ids",
           "required": "optional",
@@ -922,6 +2198,97 @@
         "5:4",
         "9:16",
         "16:9",
+        "21:9",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "nano_banana_2_1",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "mask",
+          "video_references"
+        ]
+      },
+      "modes": [],
+      "name": "Nano Banana 2.1",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "1k",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Whether to restrict the edit to the supplied mask.",
+          "name": "is_inpaint",
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "default": "medium",
+          "name": "thinking_level",
+          "options": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "name": "enable_web_search",
+          "nullable": true,
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "name": "enable_image_search",
+          "nullable": true,
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "description": "Whole number.",
+          "max": 2147483647,
+          "min": 0,
+          "name": "seed",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "Google",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
         "21:9"
       ],
       "constraints": [],
@@ -1000,6 +2367,122 @@
       "params": [],
       "provider": "",
       "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "nano_banana_3",
+      "media_roles": {
+        "medias": [
+          "image_references",
+          "video_references",
+          "mask"
+        ]
+      },
+      "modes": [],
+      "name": "Nano Banana 3",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "1k",
+          "description": "Output resolution.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k",
+            "8k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "png",
+          "description": "Output image format.",
+          "name": "output_format",
+          "options": [
+            "png",
+            "jpg",
+            "webp",
+            "svg"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "description": "Background opacity. Transparency requires PNG or WebP.",
+          "name": "background",
+          "nullable": true,
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "medium",
+          "description": "Reasoning effort used to generate the image.",
+          "name": "thinking_level",
+          "options": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Allow web search when generating the image.",
+          "name": "enable_web_search",
+          "nullable": true,
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "description": "Allow image search when generating the image.",
+          "name": "enable_image_search",
+          "nullable": true,
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "default": 1,
+          "description": "Number of images to generate. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "Google",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k",
+        "8k"
+      ]
     },
     {
       "aliases": [],
@@ -1122,6 +2605,265 @@
       "resolutions": []
     },
     {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "21:9",
+        "27:16",
+        "16:27",
+        "9:8",
+        "8:9",
+        "4:5",
+        "5:4"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "realtor_studio_render_still",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Property Studio room picture",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "low",
+          "description": "Rendering quality.",
+          "name": "quality",
+          "options": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "1k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Background handling. Omit to keep the model default.",
+          "name": "background",
+          "nullable": true,
+          "options": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Number of outputs. Whole number.",
+          "max": 4,
+          "min": 1,
+          "name": "batch_size",
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": "png",
+          "description": "Output file format. SVG does not accept reference images.",
+          "name": "output_format",
+          "options": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif",
+            "svg"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "WIDTHxHEIGHT or auto. GIF defaults to 288x288; dimensions must divide by 16.",
+          "name": "size",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "GIF only. Defaults to 9. Whole number.",
+          "max": 64,
+          "min": 2,
+          "name": "frame_count",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "GIF only. Frame duration in milliseconds; defaults to 200. Whole number.",
+          "max": 2000,
+          "min": 20,
+          "name": "frame_duration_ms",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        }
+      ],
+      "provider": "Higgsfield",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "realtor_studio_still",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Property Studio still",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "1.5k",
+            "2k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional output width stored with the generation. Whole number.",
+          "min": 1,
+          "name": "width",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "description": "Optional output height stored with the generation. Whole number.",
+          "min": 1,
+          "name": "height",
+          "nullable": true,
+          "required": "optional",
+          "type": "number"
+        },
+        {
+          "default": false,
+          "description": "Remove the background from the generated image.",
+          "name": "remove_bg",
+          "required": "optional",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Treat the request as an inpaint/edit of the reference image(s) instead of a fresh generation.",
+          "name": "is_inpaint",
+          "required": "optional",
+          "type": "bool"
+        }
+      ],
+      "provider": "Higgsfield",
+      "resolutions": [
+        "1k",
+        "1.5k",
+        "2k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "realtor_studio_still_5_5",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Property Studio still",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "1.5k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "description": "Background mode. Output is always PNG.",
+          "name": "background",
+          "options": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Higgsfield",
+      "resolutions": [
+        "1k",
+        "1.5k",
+        "2k",
+        "4k"
+      ]
+    },
+    {
       "aliases": [
         "recraft-v4-1"
       ],
@@ -1191,6 +2933,67 @@
     {
       "aliases": [],
       "aspect_ratios": [
+        "1:1",
+        "2:1",
+        "1:2",
+        "3:2",
+        "2:3",
+        "4:3",
+        "3:4",
+        "5:4",
+        "4:5",
+        "6:10",
+        "14:10",
+        "10:14",
+        "16:9",
+        "9:16"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "recraft_v4_styles",
+      "media_roles": {},
+      "modes": [],
+      "name": "Recraft V4 Styles",
+      "output_type": "image",
+      "params": [
+        {
+          "description": "Your saved style UUID from GET /developer/v2alpha/recraft-styles. The style must be completed. Provider IDs and image references are not accepted.",
+          "name": "style_id",
+          "required": "required",
+          "type": "string"
+        },
+        {
+          "default": "1k",
+          "description": "Output resolution.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "2k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "precise",
+          "description": "How closely to match the saved style.",
+          "name": "style_match",
+          "options": [
+            "precise",
+            "flexible"
+          ],
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Recraft",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
         "auto",
         "1:1",
         "4:3",
@@ -1226,7 +3029,7 @@
           "type": "string"
         },
         {
-          "description": "Optional width stored in generation metadata; not sent to the provider.",
+          "description": "Optional width stored in generation metadata; not sent to the provider. Whole number.",
           "min": 1,
           "name": "width",
           "nullable": true,
@@ -1234,7 +3037,7 @@
           "type": "number"
         },
         {
-          "description": "Optional height stored in generation metadata; not sent to the provider.",
+          "description": "Optional height stored in generation metadata; not sent to the provider. Whole number.",
           "min": 1,
           "name": "height",
           "nullable": true,
@@ -1247,6 +3050,65 @@
         "1k",
         "1.5k",
         "2k"
+      ]
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "auto",
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "seedream_5_5",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "Seedream 5.5",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution tier.",
+          "name": "resolution",
+          "options": [
+            "1k",
+            "1.5k",
+            "2k",
+            "4k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": "auto",
+          "description": "Background mode. Output is always PNG.",
+          "name": "background",
+          "options": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "required": "optional",
+          "type": "string"
+        }
+      ],
+      "provider": "Bytedance",
+      "resolutions": [
+        "1k",
+        "1.5k",
+        "2k",
+        "4k"
       ]
     },
     {
@@ -1362,7 +3224,7 @@
           "type": "string"
         },
         {
-          "description": "Optional output width stored with the generation.",
+          "description": "Optional output width stored with the generation. Whole number.",
           "min": 1,
           "name": "width",
           "nullable": true,
@@ -1370,7 +3232,7 @@
           "type": "number"
         },
         {
-          "description": "Optional output height stored with the generation.",
+          "description": "Optional output height stored with the generation. Whole number.",
           "min": 1,
           "name": "height",
           "nullable": true,
@@ -1434,6 +3296,12 @@
           "type": "string"
         },
         {
+          "description": "Curated Soul style UUID from get_presets(source='soul'). Compatible with soul_id, but not medias/image references. Omit for the general style.",
+          "name": "style_id",
+          "required": "optional",
+          "type": "string"
+        },
+        {
           "description": "Soul-ID for personalized generation. Get one from soul_list.",
           "name": "soul_id",
           "required": "optional",
@@ -1465,6 +3333,66 @@
         }
       ],
       "provider": "Higgsfield",
+      "resolutions": []
+    },
+    {
+      "aliases": [],
+      "aspect_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "constraints": [],
+      "duration": null,
+      "id": "soul_cinema_studio",
+      "media_roles": {
+        "medias": [
+          "image_references"
+        ]
+      },
+      "modes": [],
+      "name": "soul_cinema_studio",
+      "output_type": "image",
+      "params": [
+        {
+          "default": "2k",
+          "description": "Output resolution tier (1.5K or 2K).",
+          "name": "quality",
+          "options": [
+            "1.5k",
+            "2k"
+          ],
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional preset style id to apply to the generation.",
+          "name": "style_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "description": "Optional custom reference id (e.g. a saved character or style reference).",
+          "name": "custom_reference_id",
+          "nullable": true,
+          "required": "optional",
+          "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Automatically expand and enrich the prompt before generation.",
+          "name": "enhance_prompt",
+          "required": "optional",
+          "type": "bool"
+        }
+      ],
+      "provider": "",
       "resolutions": []
     },
     {
@@ -1571,6 +3499,12 @@
           "type": "string"
         },
         {
+          "description": "Curated Soul style UUID from get_presets(source='soul'). Compatible with soul_id, but not medias/image references. Omit for the general style.",
+          "name": "style_id",
+          "required": "optional",
+          "type": "string"
+        },
+        {
           "description": "Soul-ID for personalized generation. Get one from soul_list.",
           "name": "soul_id",
           "required": "optional",
@@ -1596,14 +3530,14 @@
       "output_type": "image",
       "params": [
         {
-          "description": "Target output width in pixels.",
+          "description": "Target output width in pixels. Whole number.",
           "min": 1,
           "name": "output_width",
           "required": "required",
           "type": "number"
         },
         {
-          "description": "Target output height in pixels.",
+          "description": "Target output height in pixels. Whole number.",
           "min": 1,
           "name": "output_height",
           "required": "required",
@@ -1693,14 +3627,14 @@
       "output_type": "image",
       "params": [
         {
-          "description": "Target output width in pixels.",
+          "description": "Target output width in pixels. Whole number.",
           "min": 1,
           "name": "output_width",
           "required": "required",
           "type": "number"
         },
         {
-          "description": "Target output height in pixels.",
+          "description": "Target output height in pixels. Whole number.",
           "min": 1,
           "name": "output_height",
           "required": "required",
@@ -1714,7 +3648,9 @@
             "Standard MAX",
             "Redefine",
             "Recovery",
-            "Recovery V2"
+            "Recovery V2",
+            "Wonder 2",
+            "Wonder 3.5"
           ],
           "required": "optional",
           "type": "string"
@@ -1728,7 +3664,7 @@
         },
         {
           "default": 1,
-          "description": "Creativity level (1-6); higher adds more detail.",
+          "description": "Creativity level (1-6); higher adds more detail. Whole number.",
           "max": 6,
           "min": 1,
           "name": "creativity",
@@ -1737,7 +3673,7 @@
         },
         {
           "default": 1,
-          "description": "Texture strength (1-5).",
+          "description": "Texture strength (1-5). Whole number.",
           "max": 5,
           "min": 1,
           "name": "texture",
@@ -1812,7 +3748,7 @@
       "resolutions": []
     }
   ],
-  "snapshot_date": "2026-09-26",
-  "snapshot_file": "models_explore_snapshot_image_2026-09-26.json",
-  "snapshot_sha256": "4200e98c91bd2d32fc45ade5dfe2b93262e046bab080f454abaf2a05a4eae57e"
+  "snapshot_date": "2026-12-11",
+  "snapshot_file": "models_explore_snapshot_image_2026-12-11.json",
+  "snapshot_sha256": "0c8800888380d78cdea287721a184b5e4444bdfba05c6073532a8936e4aab718"
 }

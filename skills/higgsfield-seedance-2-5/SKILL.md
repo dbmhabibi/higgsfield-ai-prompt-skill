@@ -5,14 +5,14 @@ user-invocable: true
 metadata:
   tags: [higgsfield, seedance, seedance-2.5, dreamina, jimeng, omni-reference, video-edit, video-extension, multi-reference, long-video, keyframes, storyboard, blockout, transitions]
   version: 1.6.0
-  updated: 2026-09-26
+  updated: 2026-12-11
   parent: higgsfield
 ---
 
 # Higgsfield Seedance 2.5 Director
 
 Seedance 2.5 is a **different dialect from Seedance 2.0**, not a version bump you can
-prompt through by habit. 2.0 is a reference-driven shot generator with a 4K lane and a
+prompt through by habit. 2.0 is a reference-driven shot generator with a field-rated 4K lane and a
 genre hint. 2.5 is an **omni-reference production model**: up to 50 reference
 materials, 30-second native runtime, and three non-generation modes — it can edit a video
 you already have, and extend one forward or backward from its boundary frame.
@@ -23,16 +23,17 @@ states, and first/last frames live inside `omni_reference` — either as the pla
 `start_image` / `end_image` roles or announced **inside the prompt** — never as a separate
 mode.
 
-> **Model split — read this before writing anything.** 2.5 tops out at **1080p** (no 4K
-> lane) and has no `genre` hint. Since the 2026-09-26 snapshot it **does** expose
-> `start_image` / `end_image` roles — but only in `omni_reference` mode. If the job needs
-> 4K or a genre hint, it is a **Seedance 2.0** job — `../higgsfield-seedance/SKILL.md`.
+> **Model split — read this before writing anything.** 2.5 has no `genre` hint. Since the
+> 2026-12-11 snapshot it **does** list a **4K** resolution (not yet field-rated — 2.0's 4K
+> is the proven lane), and since 2026-09-26 it exposes `start_image` / `end_image` roles —
+> but only in `omni_reference` mode. If the job needs a genre hint or a field-proven 4K
+> render, it is a **Seedance 2.0** job — `../higgsfield-seedance/SKILL.md`.
 > See § Choosing 2.0 vs 2.5.
 
 ## QUICK FACTS
 *Generated-checked block (scripts/build_index.py verifies anchors). Routing aids — read the linked sections for the rules themselves.*
 - Four modes, picked **before** writing: `t2v` · `omni_reference` · `video_edit` · `video_extension`; the mode changes what the prompt *is* [→](#the-mode-router)
-- Higgsfield surface: **480p/720p/1080p** (no 4K), duration **4–30s**, `start_image`/`end_image` **only in `omni_reference`**, `t2v` takes zero references, no genre hint, `extension_mode` required for (and only for) `video_extension` [→](#the-higgsfield-parameter-surface)
+- Higgsfield surface: **480p/720p/1080p/4K** (4K new 2026-12-11, not yet field-rated), duration **4–30s**, `start_image`/`end_image` **only in `omni_reference`**, `t2v` takes zero references, no genre hint, `extension_mode` required for (and only for) `video_extension` [→](#the-higgsfield-parameter-surface)
 - `video_edit` **ignores** `duration` and `aspect_ratio` and bills by the source video's length; `video_extension` inherits the source's aspect ratio [→](#the-higgsfield-parameter-surface)
 - Each material also declares a **fidelity grade** — full-preserve / partial-preserve / attribute-transfer (name the target) / loose-guide; beat lines name characters (name + one visible marker), never handles [→](#fidelity--say-how-much-of-each-material-must-survive)
 - Material budget: 30 images / 10 videos ≤30s total / 10 audio ≤30s total, 50 materials max (Dreamina's figures — the platform enforces only the 30-image and 50-material caps) — a platform `start_image`/`end_image` counts against both; stability ranges are 1–8 subjects (images), 1–5 subjects at 5–10s (video/audio) [→](#material-budget)
@@ -109,7 +110,7 @@ before quoting (HARD RULE 3).
 |---|---|---|
 | `mode` | `t2v` · `omni_reference` · `video_edit` · `video_extension` | default `t2v` |
 | `duration` | 4–30 s | default 5 — **ignored in `video_edit`** |
-| `resolution` | `480p` · `720p` · `1080p` | default 720p — **no 4K on 2.5** (1080p added by the 2026-09-26 snapshot; not yet field-rated) |
+| `resolution` | `480p` · `720p` · `1080p` · `4k` | default 720p — 1080p added by the 2026-09-26 snapshot, `4k` by the 2026-12-11 snapshot; neither is field-rated yet |
 | `generate_audio` | bool | default true |
 | `bitrate_mode` | `standard` · `high` | default standard |
 | `extension_mode` | `backward` · `forward` | **required** for `video_extension`, **not allowed** otherwise |
@@ -140,8 +141,8 @@ Preflight the same way as 2.0:
 python3 scripts/seedance_lint.py --preflight --model seedance_2_5 "<prompt>"
 ```
 
-The linter reads the enums out of `../../specs/model-specs.json`, so an out-of-range duration, a
-4K request, or a `video_extension` missing its `extension_mode` is caught before the
+The linter reads the enums out of `../../specs/model-specs.json`, so an out-of-range duration, an
+out-of-enum resolution, or a `video_extension` missing its `extension_mode` is caught before the
 render.
 
 ---
@@ -350,7 +351,7 @@ The mode templates this section summarised were vendor-derived and have been wit
 
 | The job needs | Model |
 |---|---|
-| 4K output | **2.0** (`mode=std`) — 2.5 stops at 1080p |
+| 4K output | either — 2.0 (`mode=std`) is the field-rated lane; 2.5 lists `4k` since 2026-12-11, not yet field-rated |
 | A `genre` hint parameter, or `mode=fast` | **2.0** |
 | 1080p output | either — 2.0 needs `mode=std`; 2.5's 1080p is not yet field-rated |
 | Platform start / end frame | either — 2.0 in any reference setup; 2.5 **only in `omni_reference`** |
@@ -361,7 +362,7 @@ The mode templates this section summarised were vendor-derived and have been wit
 | Cheap 480p prompt validation | either — both cap the draft lane at 480p |
 
 **The honest default:** draft and structure on 2.5 when the job is long, reference-heavy, or
-edit-shaped; finish on 2.0 when the deliverable needs 4K. They are not
+edit-shaped; finish on 2.0 when the deliverable needs a field-proven 4K render. They are not
 interchangeable takes — a 2.5 draft validates the *prompt*, not the 2.0 render, for the same
 reason `../higgsfield-seedance/SKILL.md` § Drafts Validate the Prompt gives: there is no
 seed to pin.

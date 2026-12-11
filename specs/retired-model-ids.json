@@ -1,9 +1,24 @@
 {
   "_doc": "GENERATED + APPEND-ONLY by scripts/sync_specs.py — never edit by hand. Every model id that some committed models_explore snapshot carried and no type's NEWEST snapshot (nor any alias) carries. Generation-ledger rows written under a since-retired id stay valid history through this list (scripts/higgsfield_memory.py load_specs_models); new rows may not use a retired id. Each entry must be PROVEN by the snapshot history: an id no committed snapshot carried, or one live again in a newest snapshot, is dropped by the generator and fails validate.py until regenerated.",
   "retired": {
+    "autosprite": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_image_2026-09-26.json",
+      "type": "image"
+    },
+    "clipify": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_2026-09-26.json",
+      "type": "video"
+    },
     "explainer_video": {
       "last_seen": "2026-08-01",
       "last_snapshot": "models_explore_snapshot_2026-08-01.json",
+      "type": "video"
+    },
+    "gemini_omni": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_2026-09-26.json",
       "type": "video"
     },
     "gpt_image": {
@@ -14,6 +29,31 @@
     "llm_text": {
       "last_seen": "2026-08-07",
       "last_snapshot": "models_explore_snapshot_2026-08-07.json",
+      "type": "video"
+    },
+    "meshy_v5_remesh": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_3d_2026-09-26.json",
+      "type": "3d"
+    },
+    "meshy_v5_retexture": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_3d_2026-09-26.json",
+      "type": "3d"
+    },
+    "seedance1_5": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_2026-09-26.json",
+      "type": "video"
+    },
+    "seedance_2_0_mini": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_2026-09-26.json",
+      "type": "video"
+    },
+    "veo3": {
+      "last_seen": "2026-09-26",
+      "last_snapshot": "models_explore_snapshot_2026-09-26.json",
       "type": "video"
     }
   }

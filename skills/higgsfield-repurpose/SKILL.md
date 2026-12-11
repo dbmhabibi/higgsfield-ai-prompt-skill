@@ -5,7 +5,7 @@ user-invocable: true
 metadata:
   tags: [higgsfield, repurpose, post-production, shorts-studio, clipify, virality-predictor, video-analysis, short-form, reels, youtube, analysis]
   version: 1.0.0
-  updated: 2026-09-26
+  updated: 2026-12-11
   parent: higgsfield
 ---
 
@@ -17,7 +17,7 @@ metadata:
 - Paid vs free is per tool — `shorts_studio_create` is **PAID**; its `get_cost` estimate and preset creation state they are free; list / status calls state no cost [→](#paid-or-free--read-this-before-calling-anything)
 - Shorts Studio: source 4–120s, output **720p only**, 9:16 default (16:9 optional); preflight with `get_cost: true` + `duration_seconds` — no preset or upload needed for the estimate [→](#shorts-studio)
 - Shorts Studio presets store a STYLE (≤10 media, videos ≤30s, public https URLs) — write the preset prompt as laws, not adjectives [→](#style-presets-free)
-- Clipify: exactly ONE YouTube URL per job; 1–20 clips; 9:16 / 1:1 / 16:9; subtitle font, case, position and highlight colour are parameters [→](#clipify)
+- Clipify is **retired** — gone from models_explore and the CLI on the 2026-12-11 snapshot; do not route to it. Its record below is historical: exactly ONE YouTube URL per job; 1–20 clips; 9:16 / 1:1 / 16:9; subtitle font, case, position and highlight colour are parameters [→](#clipify)
 - Virality Predictor: input is a confirmed uploaded video or a completed generated video; it is a PREDICTION — compare variants with it, don't treat it as audience data [→](#virality-predictor)
 - Video Analysis: exactly one of uploaded video / YouTube URL; ~3–5 min; **warn up front: the longer the video, the less accurate the breakdown** [→](#video-analysis)
 - Burned-in captions, cuts, soundtrack, voice swaps are other surfaces — hand-off map [→](#where-the-neighbouring-jobs-live)
@@ -34,7 +34,7 @@ generation prompt from scratch; that is the rest of this library.
 | Surface | Input | Output | Tool / model |
 |---|---|---|---|
 | **Shorts Studio** | One uploaded video, 4–120s + a style preset | A set of AI-restyled short-form clips | `shorts_studio_*` (MCP) |
-| **Clipify** | One YouTube URL | Ready-to-share clips with subtitles | `clipify` (video catalog model) |
+| **Clipify** (retired 2026-12-11) | One YouTube URL | Ready-to-share clips with subtitles | `clipify` — no longer in the catalog |
 | **Virality Predictor** | An uploaded or generated video | Virality / engagement / attention / hook / retention-risk prediction + dashboard | `virality_predictor` (MCP) |
 | **Video Analysis** | An uploaded video or a YouTube URL | Scene-by-scene analysis | `video_analysis_*` (MCP) |
 
@@ -125,6 +125,12 @@ credits.
 ---
 
 ## Clipify
+
+> **Retired.** `clipify` is absent from the 2026-12-11 `models_explore` snapshot and
+> `higgsfield model get clipify` answers "No model with job_type" — it is tombstoned in
+> `../../specs/retired-model-ids.json`. Do not route a job to it. For short-form clips from
+> a video the user has, use Shorts Studio (restyle) or cut the clips outside Higgsfield; the
+> record below is kept as history.
 
 `[OFFICIAL — platform, 2026-09-26]` — model `clipify`, "Turn one YouTube video into
 ready-to-share clips with subtitles" (video catalog, `../../specs/models_explore_snapshot_2026-09-26.json`).

@@ -170,10 +170,10 @@
     },
     {
       "id": "models-seedance-25-1080p-legal",
-      "description": "Seedance 2.5 gained 1080p in the 2026-09-26 snapshot — a 1080p omni_reference header is legal",
+      "description": "Seedance 2.5 gained 1080p in the 2026-09-26 snapshot (and 4k in 2026-12-11) — a 1080p omni_reference header is legal",
       "model": "seedance_2_5",
       "request": "Can Seedance 2.5 render 1080p now?",
-      "response": "Routing to higgsfield-models (specs/model-specs.yaml, snapshot 2026-09-26).\n\nYes — Seedance 2.5's resolution enum is now **480p / 720p / 1080p**. 4K and the `genre` param are still Seedance 2.0-family only. Start and end frames are accepted, but only in `omni_reference` mode.\n\n**Model**: Seedance 2.5\n**Mode**: omni_reference  **Aspect ratio**: 16:9  **Duration**: 12s  **Resolution**: 1080p",
+      "response": "Routing to higgsfield-models (specs/model-specs.yaml, snapshot 2026-12-11).\n\nYes — Seedance 2.5's resolution enum is now **480p / 720p / 1080p / 4k** (1080p since 2026-09-26, 4k since 2026-12-11 — neither field-rated yet). The `genre` param is still Seedance 2.0-family only. Start and end frames are accepted, but only in `omni_reference` mode.\n\n**Model**: Seedance 2.5\n**Mode**: omni_reference  **Aspect ratio**: 16:9  **Duration**: 12s  **Resolution**: 1080p",
       "assertions": [
         {
           "type": "regex_present",

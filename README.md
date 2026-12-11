@@ -1,5 +1,5 @@
 [![Version](https://img.shields.io/badge/version-3.42.0-blue)](https://github.com/OSideMedia/higgsfield-ai-prompt-skill)
-[![Specs snapshot](https://img.shields.io/badge/specs%20snapshot-2026--09--26-informational)](specs/MODEL-SPECS.md)
+[![Specs snapshot](https://img.shields.io/badge/specs%20snapshot-2026--12--11-informational)](specs/MODEL-SPECS.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Claude%20Cowork%20%7C%20Claude%20Code-purple)](https://github.com/OSideMedia/higgsfield-ai-prompt-skill)
 
@@ -7,8 +7,8 @@
 
 > **⚠️ No longer maintained (archived November 2026).** Our work has moved to a different AI
 > filmmaking tool, so this skill gets no further updates, fixes or model refreshes. v3.42.0 is
-> the final release. Its model specs are a snapshot from 2026-09-26 and will fall behind the
-> Higgsfield platform as models change. The repo is archived and kept for reference: issues and
+> the final release. Its model specs were a snapshot from 2026-09-26; this fork refreshed them to 2026-12-11
+> (see CHANGELOG), and they will fall behind the Higgsfield platform as models change. The repo is archived and kept for reference: issues and
 > pull requests are closed. O-Side Media licenses its own contributions to it under the MIT licence,
 > so you are welcome to fork it and carry it on; it does not purport to grant rights in
 > third-party material — see [Licence scope](#licence-scope).
