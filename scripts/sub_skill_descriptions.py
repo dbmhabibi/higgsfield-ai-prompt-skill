@@ -22,7 +22,7 @@ SUB_SKILL_DESCRIPTIONS = {
     "higgsfield-stack":       "CLI / MCP / bundled skills + workflows coexistence + preflight",
     "higgsfield-3d":          "3D meshes (image/multi-view/text->3D, rigging) + 3D Jutsu scenes",
     "higgsfield-repurpose":   "Finished video in: Shorts Studio, Clipify, virality, scene analysis",
-    "higgsfield-reel-recreate": "Recreate a reference reel with your own car/product, keyframe-first",
+    "higgsfield-reel-recreate": "Recreate a reference reel with your own car/product, shot by shot",
     "higgsfield-audio":       "Audio prompting + native audio + TTS + voice change / cloning",
     "higgsfield-apps":        "One-click Apps guide (80+)",
     "higgsfield-recipes":     "Genre templates",

@@ -3,6 +3,22 @@
 > **2026-11-16: this project is no longer maintained and the repo is archived.** v3.42.0 below
 > is the final release. See the notice at the top of the README.
 
+## Fork maintenance — 2026-12-11 higgsfield-reel-recreate 1.2.0 (no new version)
+
+Lane A now edits the original **one shot per clip**. The steps:
+1. Find the real cuts (frame and histogram difference, then read a filmstrip).
+2. Ping-pong pad each shot to 3.2s.
+3. Make an approved GPT Image 2.6 still per shot as the gate.
+4. Run Kling 3.0 Omni Edit `pro`, with the still as the first reference.
+5. Conform on the original's frames, rebuilding the dissolves, flash and focus pull.
+6. Apply a paint-colour lock that the owner picks.
+
+Why: the v1.1 multi-shot segment method ghosted across cuts, swallowed shots and read as soft
+and choppy at 720p/24 fps, and the user rejected it. The research backing the change is
+first-frame propagation (Adobe CVPR 2025, FFP-300K 2026). The release also records the
+edit-model price quotes for a 4s source. The multi-shot segment method is kept as a superseded
+note. The root `SKILL.md` routing rows, README and sub-skill description are updated.
+
 ## Fork maintenance — 2026-12-11 higgsfield-reel-recreate 1.1.0 (no new version)
 
 The default lane is now **edit the original reel**: Seedance 2.5 `video_edit` in segments, then
