@@ -3,6 +3,20 @@
 > **2026-11-16: this project is no longer maintained and the repo is archived.** v3.42.0 below
 > is the final release. See the notice at the top of the README.
 
+## Fork maintenance — 2026-12-11 new sub-skill: higgsfield-reel-recreate (no new version)
+
+**New sub-skill `skills/higgsfield-reel-recreate/SKILL.md`**: recreate a reference reel with
+the user's own car or product so that it looks exactly like the real thing. The pipeline puts
+keyframes first. First comes a shot list and an identity profile. Next, one still per unique
+angle is made with GPT Image 2.6 (about 1 credit each) and goes through a review gate. Then each
+still is animated as a Seedance 2.5 `omni_reference` clip, with the still's job id as
+`start_image` and an optional `end_image` to merge neighbouring angles. Last, an ffmpeg edit cuts
+the clips to the reel's timing and lays on the original song, with the platform sting removed.
+The sub-skill records one field result: Genjutsu `hf_mult_replace_object` kept the source car's
+wheels, body kit, lights and plate, so it is the wrong lane when a subject has to match real
+photos. Routed from root `SKILL.md`. Also listed in the README and in
+`scripts/sub_skill_descriptions.py`. INDEX regenerated.
+
 ## Fork maintenance — 2026-12-11 spec refresh (no new version)
 
 **Tier-2 spec refresh on the fork (dbmhabibi/higgsfield-ai-prompt-skill).** The 2026-09-26

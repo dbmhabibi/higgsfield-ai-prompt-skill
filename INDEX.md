@@ -637,6 +637,24 @@ anchors instead of archaeology. Link format: `path#anchor`.
   - [Recipe 9: Transformation / Before & After](skills/higgsfield-recipes/SKILL.md#recipe-9-transformation--before--after)
   - [Related skills](skills/higgsfield-recipes/SKILL.md#related-skills)
 
+## skills/higgsfield-reel-recreate/SKILL.md
+
+- [Higgsfield Reel Recreate — Your Subject, Their Edit, Keyframe-First](skills/higgsfield-reel-recreate/SKILL.md#higgsfield-reel-recreate--your-subject-their-edit-keyframe-first)
+  - [QUICK FACTS](skills/higgsfield-reel-recreate/SKILL.md#quick-facts)
+  - [What this sub-skill is for](skills/higgsfield-reel-recreate/SKILL.md#what-this-sub-skill-is-for)
+  - [The identity rule](skills/higgsfield-reel-recreate/SKILL.md#the-identity-rule)
+  - [Why not object replacement](skills/higgsfield-reel-recreate/SKILL.md#why-not-object-replacement)
+  - [The pipeline](skills/higgsfield-reel-recreate/SKILL.md#the-pipeline)
+  - [Step 1 — Take the reel apart](skills/higgsfield-reel-recreate/SKILL.md#step-1--take-the-reel-apart)
+  - [Step 2 — Identity profile](skills/higgsfield-reel-recreate/SKILL.md#step-2--identity-profile)
+  - [Step 3 — Keyframe stills](skills/higgsfield-reel-recreate/SKILL.md#step-3--keyframe-stills)
+  - [Step 4 — Animate](skills/higgsfield-reel-recreate/SKILL.md#step-4--animate)
+    - [Merging angles](skills/higgsfield-reel-recreate/SKILL.md#merging-angles)
+  - [Step 5 — Edit](skills/higgsfield-reel-recreate/SKILL.md#step-5--edit)
+  - [Cost and consent](skills/higgsfield-reel-recreate/SKILL.md#cost-and-consent)
+  - [Provenance](skills/higgsfield-reel-recreate/SKILL.md#provenance)
+  - [Related skills](skills/higgsfield-reel-recreate/SKILL.md#related-skills)
+
 ## skills/higgsfield-repurpose/SKILL.md
 
 - [Higgsfield Repurpose — Shorts, Clips, and Analysis of Finished Video](skills/higgsfield-repurpose/SKILL.md#higgsfield-repurpose--shorts-clips-and-analysis-of-finished-video)

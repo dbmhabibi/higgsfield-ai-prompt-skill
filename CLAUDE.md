@@ -44,7 +44,7 @@ specs/                    ← Machine-readable model specs (generated — never 
 INDEX.md                  ← Generated heading index of every SKILL.md (linked from root SKILL.md)
 tests/                    ← pytest suite for the Python tooling (CI-run)
 evals/                    ← Behavioral eval cases + run_evals.py (CI-run)
-skills/                   ← 35 sub-skill directories + shared/
+skills/                   ← 36 sub-skill directories + shared/
 templates/                ← 10 genre templates + ad-asset-prep.md,
                             character-design/ (6), seedance/ (10), text-overlays/ (3)
 db/                       ← Filter + quality memory JSON databases

@@ -30,6 +30,7 @@ Transforms natural language requests into production-ready Higgsfield prompts us
 - **Cinema Studio 4.0** (`cinematic_studio_video_4_0`, CLI workflow): the Seedance 2.5 four-mode surface (t2v / omni_reference / video_edit / video_extension) plus camera body / lens / aperture / era / genre / pacing and light / palette controls — schema-documented, not yet field-rated
 - **3D** (`higgsfield-3d`): image / multi-view / text → GLB meshes, rigging + a 678-clip animation library, remesh / retexture, 3D Jutsu scene projects, 3D turnarounds and staging blockouts
 - **Repurposing** (`higgsfield-repurpose`): Shorts Studio, Clipify, Virality Predictor, Video Analysis — with the paid / free split
+- **Reel recreation** (`higgsfield-reel-recreate`): remake a reference reel with your own car or product, keyframe-first — identity-checked GPT Image 2.6 stills → Seedance 2.5 start-frame clips → edit to the reel's timing with the original audio
 - **Cinema Studio 3.5**: three-pill main UI (Genre / Style / Camera), Style Settings panel (8 Color Palette / 6 Lighting / 9 Camera Moveset Style + Manual Style mode), Camera Settings four-axis panel (3 Camera Body / 5 Lens / 5 Focal Length including new 75mm / 3 Aperture), Image Mode with four Cinematic models picker (Soul Cinema default, Cinematic Characters, Cinematic Locations, Cinematic Cameras with 2.5 vocabulary)
 - **Seedance 2.0 prompting best practices** — Intent over Precision, Genre Router, I2V Gate, Anti-Slop, Physics Language, SCELA audio, Reference-Based / Continuation / Expand Shot / Edit Shot / Transformation prompt modes, Continuation Prompt Formula, the Iteration Rule
 - **Seedance 2.5 omni-reference director** — the four generation modes (`t2v` / `omni_reference` / `video_edit` / `video_extension`), explicit `@Image` / `@Video` / `@Audio` reference roles with exclusions, 30-second staging with end states, bracket syntax for music / SFX / dialogue / subtitles, first-last-frame control (platform `start_image`/`end_image` in `omni_reference`, or declared in-prompt) and multi-keyframe control, storyboard grids, seamless transitions, and a 2.0-vs-2.5 routing table
@@ -53,7 +54,7 @@ Transforms natural language requests into production-ready Higgsfield prompts us
 git clone https://github.com/OSideMedia/higgsfield-ai-prompt-skill ~/.claude/skills/higgsfield
 ```
 
-Claude Code registers the root `SKILL.md` as one skill, `higgsfield`. The 35 sub-skills under `skills/` are not registered separately; the root routes to each by its full path and Claude opens it from there. The skill's scripts need only `python3` (standard library).
+Claude Code registers the root `SKILL.md` as one skill, `higgsfield`. The 36 sub-skills under `skills/` are not registered separately; the root routes to each by its full path and Claude opens it from there. The skill's scripts need only `python3` (standard library).
 
 Your documents and the skill's deliverables go in a `workspace/` folder (`input/`, `output/`, `processed/`) inside the project you are working in, created on first use. Your documents and deliverables are never written into `~/.claude/skills/higgsfield/`, so updating or reinstalling the skill never touches them. The learning memory and generation ledger live in `~/.higgsfield-skill/db/`, outside the skill folder, so an update or reinstall keeps them too. The skill creates that folder on first use from its own `db/`, which also carries over the memory from an install older than v3.42.0. If you had two older installs (say a personal one and one inside a project), the second one's own entries are kept in `~/.higgsfield-skill/unmerged/`, not merged into the first; `where` lists them. In Cowork, or when you run the skill from a clone of this repo, the memory stays in the skill's own `db/`. To see which folder is in use, run `python3 scripts/higgsfield_memory.py where` from the skill's folder.
 
@@ -267,6 +268,7 @@ For the full coexistence rules, detection signals, naming-collision callouts, an
     ├── higgsfield-recall/SKILL.md        ← Recall + regeneration patterns
     ├── higgsfield-3d/SKILL.md            ← 3D meshes (image / multi-view / text → GLB), rigging, 3D Jutsu scenes
     ├── higgsfield-repurpose/SKILL.md     ← Finished video in: Shorts Studio, Clipify, Virality Predictor, Video Analysis
+    ├── higgsfield-reel-recreate/SKILL.md ← Recreate a reference reel with your own subject, keyframe-first
     ├── higgsfield-cinema/SKILL.md        ← Cinema Studio 2.5 + 3.0 + 3.5 + 4.0 (Soul Cast, Color Grading, 3D Mode, Smart Mode, @ References, Native Audio, three-pill UI, Image Mode, Cinematic models picker)
     ├── higgsfield-seedance/
     │   ├── SKILL.md                      ← Seedance 2.0 prompt director + content-filter preflight
