@@ -164,6 +164,10 @@ shot, the camera does not cut. The car's body shape, wheels, badges and paint st
 the references in every frame; no added text, logos, plates or stickers appear.
 ```
 
+- **Field result (2026-12-11):** all 8 clips held identity in every sampled frame. That covers
+  the parked camera moves, both start + end merges, and one drive-away at 15 km/h. A batch of 7
+  clips rendered in about 6 minutes. Submitting the start still by its **job id** (not a
+  re-upload) worked.
 - **Test one clip first** and sample 5 frames across it. Check that the start frame held and that
   the wheels, lights and plate stay right in every frame. Then batch the rest with
   `generate_video_batch`.
@@ -191,6 +195,11 @@ the references in every frame; no added text, logos, plates or stickers appear.
   - fisheye tube: `lenscorrection` + a circular `geq` mask;
   - camera roll: `rotate='PI*min(1,t/T)^2'` on an over-scaled frame, + `tmix`;
   - whip settle: `rotate` with an exponential decay, + `tmix`.
+- **Feed rotations a WIDE clip.** A frame has to be over-scaled before it is rotated, or the
+  corners show: about 2.04× for a full roll in 9:16, about 1.36× for a 12° tilt. On a clip that is
+  already close, that zoom leaves nothing but a headlight in frame. Use the far or medium segment
+  of a push-in so the whole subject survives, then let motion blur hide the corners during the
+  fast part. The field run's first render got this wrong and had to be cut again.
 - **Audio:** `atrim` to the content length, add a 0.25s `afade` out, and encode AAC at 256k.
   Deliver a version with the song and a silent version.
 - **Final check:** sample frames from every shot and check them against the standing orders once
