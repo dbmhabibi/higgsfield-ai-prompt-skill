@@ -38,7 +38,7 @@ template — it is for the case where material mapping is the risk.
 |---|---|
 | `mode` | `omni_reference` |
 | `duration` | 4–30 s |
-| `resolution` | `480p` (drafts), `720p`, or `1080p` (not yet field-rated) — 2.5 has no 4K lane |
+| `resolution` | `480p` (drafts), `720p`, `1080p` or `4k` (1080p and 4k not yet field-rated) |
 | aspect ratio | `auto` · `21:9` · `16:9` · `4:3` · `1:1` · `3:4` · `9:16` |
 | `generate_audio` | `true` unless the deliverable is silent |
 | `start_image` / `end_image` | optional — `omni_reference` only; counts toward the 30-image / 50-material caps. Or declare the frames in prose (`../../skills/higgsfield-seedance-2-5/SKILL.md` § First-Last Frame and Multi-Keyframe Control) — one route per image |
@@ -72,7 +72,7 @@ Preflight before spending: `python3 scripts/seedance_lint.py --preflight --model
 - [ ] Dialogue lives in the `[Audio]` block, in `{}`, and nowhere else
 - [ ] No music suppression inside the `()` music bracket — the positive diegetic list, then
       `NO BGM` or `No music.` as plain text (token choice OPEN: `../../skills/shared/house-rulings.md` P2-7)
-- [ ] Resolution is 480p, 720p or 1080p — 2.5 has no 4K lane
+- [ ] Resolution is 480p, 720p, 1080p or 4k
 - [ ] `seedance_lint.py --preflight --model seedance_2_5` clean
 
 ## Related

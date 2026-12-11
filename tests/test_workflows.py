@@ -98,7 +98,7 @@ def test_spec_drift_wiring():
     assert "refresh_specs.py --status-json" in text
     assert "validate.py --snapshot-age" in text                 # auth-free staleness gate
     assert "higgsfield workspace set" in text and "HIGGSFIELD_WORKSPACE_ID" in text
-    assert 'LAST_VERIFIED_CLI: "1.1.23"' in text
+    assert 'LAST_VERIFIED_CLI: "1.2.3"' in text
     for step in ("Blind → open or update the BLIND issue", "Sighted again → close the BLIND issue",
                  "Drift detected → open or refresh the drift issue",
                  "Fresh → close the drift issue", "Fail the job when blind or stale"):
@@ -128,7 +128,7 @@ if fail_case and MODE == "wrong-rule":
 if not fail_case and MODE == "pass-fails":
     print("  x [FAIL] mode-constraint"); sys.exit(1)
 if fail_case:
-    rule = "mode-constraint" if "--mode fast" in args else "ar-not-supported"
+    rule = "mode-not-supported" if "--mode fast" in args else "ar-not-supported"
     print(f"  x [FAIL] {{rule}}"); sys.exit(1)
 sys.exit(0)
 '''

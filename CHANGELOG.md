@@ -3,6 +3,52 @@
 > **2026-11-16: this project is no longer maintained and the repo is archived.** v3.42.0 below
 > is the final release. See the notice at the top of the README.
 
+## Fork maintenance — 2026-12-11 spec refresh (no new version)
+
+**Tier-2 spec refresh on the fork (dbmhabibi/higgsfield-ai-prompt-skill).** The 2026-09-26
+snapshots were 76 days old, past the 30-day trust line, so the spec-drift job could not pass.
+All four catalogs were re-dumped verbatim from `models_explore` (video 70, image 60, audio 13,
+3d 42 models; every dump `has_more: false`), specs regenerated, cross-checked against the live
+CLI (1.2.3), evals audited, and the CLI baseline re-accepted (captured 2026-12-11).
+
+### Catalog changes that move guidance
+
+- **Seedance 2.5 gained 4K** (`480p/720p/1080p/4k`), plus `draft` / `draft_job_id` params. The
+  "2.5 has no 4K lane → route 4K to 2.0" doctrine is retired: 2.5's 4K is listed but not yet
+  field-rated, so 2.0 (`mode=std`) stays the proven 4K lane. Updated in `model-guide.md`,
+  root `SKILL.md` routing, `higgsfield-seedance-2-5`, `MODELS-DEEP-REFERENCE.md` and the
+  omni-reference template. New: Seedance 2.5 Flash (`seedance_2_5_flash`, 480p/720p).
+- **Seedance 2.0 `fast` mode left models_explore** (std only); the CLI still accepts `fast` with
+  its 480p/720p rule. Specs follow models_explore, so the linter now flags `fast` as
+  mode-not-supported — noted in `higgsfield-seedance`.
+- **Retired from both models_explore and the CLI** (tombstoned in `retired-model-ids.json`):
+  `clipify`, `veo3`, `seedance1_5`, `meshy_v5_remesh`, `meshy_v5_retexture`. Clipify is marked
+  retired in `higgsfield-repurpose`; Veo 3 Fast / Seedance 1.5 Pro carry retirement notes; the 3D
+  remesh / retexture rows now name `tripo_remesh` and `meshy_v7_retexture` (+ v6 lite, N1).
+- **Dropped from models_explore, still in the CLI:** `seedance_2_0_mini`, `gemini_omni`,
+  `autosprite` (allowlisted as cli-only). Meshy 6 text-to-3D / 7 image-to-3D lost `lowpoly`
+  (`hyper3d_lowpoly_*` named instead).
+- ~90 models added across the four types (Kling 4.0, Nano Banana 3, GPT Image 2.6, Seedream 5.5,
+  ElevenLabs v4 / Music v2.x, Hyper3D Rodin, Meshy 7.1, Tripo P2, …) — present in `specs/`, not
+  yet written up in the sub-skills.
+
+### Tooling
+
+- `sync_specs.py`: the Markdown table no longer crashes on a numeric enum
+  (`trellis_2_image_to_3d` resolution 512/1024/1536); regression test added.
+- `crosscheck_allowlist.json`: 35 adjudicated entries added (studio models `model list` hides but
+  `model get` answers; MCP-only routes such as `auto`, `cameo`, `videoshop_*`; slots the CLI
+  carries as plain params; the seedance_2_0 `fast` divergence; the gpt_image_2_6 quality
+  default), 3 stale entries removed.
+- `spec-drift.yml` pins CLI **1.2.3** (checksum from the v1.2.3 release `checksums.txt`, archive
+  re-hashed locally) — the baseline was captured with it. The validate.yml lint self-check and
+  three tests were updated for the facts above.
+- Unmapped `requires` prose (generator does not guess): `hunyuan3d_v3_image_to_3d` quadrilateral,
+  `idol_max(_turbo)_image_to_3d` "Requires rig=true", and the Meshy texturing / rigging claims.
+
+Gates: `validate.py --strict` ✓ · `pytest` 669 passed · `--evals` 92/92 · `snapshot_crosscheck`
+exit 0 (91 allowlisted, 168 compared) · `refresh_specs.py` Fresh.
+
 ## Post-archive notice — November 2026 (no new version)
 
 Some third-party material that O-Side Media could not confirm a right to redistribute was

@@ -56,8 +56,9 @@ jobs:
               echo "expected rule '$rule' in the FAIL output, got:"; echo "$out"; exit 1
             fi
           }
-          # Known-FAIL: fast mode cannot output 1080p (specs constraint)
-          expect_fail mode-constraint --model seedance_2_0 --mode fast --resolution 1080p
+          # Known-FAIL: seedance_2_0 `fast` — models_explore lists mode std only since the
+          # 2026-12-11 snapshot (the fast→no-1080p constraint is covered by fixture tests)
+          expect_fail mode-not-supported --model seedance_2_0 --mode fast --resolution 1080p
           # Known-FAIL: Kling 3.0 has no native 21:9 (specs enum)
           expect_fail ar-not-supported --model kling3_0 --ar 21:9
           # Known-PASS: clean six-slot prompt with legal settings

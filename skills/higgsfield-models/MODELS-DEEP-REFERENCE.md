@@ -765,6 +765,8 @@ Example: Upload reference choreography video + 2 character images + music MP3
 ---
 
 ### Seedance 1.5 Pro
+> **Retired on the 2026-12-11 snapshot** — `seedance1_5` is gone from models_explore and the CLI. Kept as history; route to Seedance 2.0 / 2.5.
+
 **Duration:** 4 / 8 / 12s · **Resolution:** 480p / 720p / 1080p (`seedance1_5`, snapshot 2026-09-26) · **Audio:** Native
 **Best for:** Native joint audio-video generation · multilingual dialogue and lip-sync · cinematic camera control with audio · character narratives requiring SFX + BGM + speech in one pass
 **Architecture:** Dual-branch Diffusion Transformer — generates audio and video simultaneously in a single pass (not layered on top after the fact). This is the key architectural differentiator — eliminates lip-sync mismatches and produces spatially accurate sound without post-production.
@@ -826,7 +828,8 @@ extension): `../higgsfield-seedance-2-5/SKILL.md`.
   **`start_image` / `end_image` only in `omni_reference`**; images + start + end ≤ 30; all items ≤ 50;
   `video_edit` needs exactly one video reference and bills by that video's duration (`duration` and
   `aspect_ratio` ignored); `video_extension` needs ≥1 video reference and follows its aspect ratio.
-- Not on 2.5: 4K output and the `genre` param — both stay on Seedance 2.0 (`genre` also on 2.0 Mini).
+- Not on 2.5: the `genre` param — it stays on Seedance 2.0. 4K **is** on 2.5 since the 2026-12-11
+  snapshot (`480p/720p/1080p/4k`), not yet field-rated; 2.0's 4K (`mode=std`) stays the proven lane.
 
 **Ad Multiplier** (`ad_multiplier`): "Ad Multiplier video generation powered by Seedance 2.5" — the
 same parameter surface. Higgsfield's MCP routes **multiple edits of one clip** through its bundled
@@ -946,7 +949,9 @@ thunder rolling in, rain beginning to fall on the dark water surface.
 ---
 
 ### Veo 3 Fast
-**Higgsfield surface:** the `veo-3-fast` variant of `veo3` — the catalog default (`veo-3-preview` = "best quality") `[OFFICIAL — platform, snapshot 2026-09-26]`.
+> **Retired on the 2026-12-11 snapshot** — `veo3` is gone from models_explore and the CLI. Use Veo 3.1 (`veo3_1`) or Veo 3.1 Lite (`veo3_1_lite`).
+
+**Higgsfield surface (history):** the `veo-3-fast` variant of `veo3` — the catalog default (`veo-3-preview` = "best quality") `[OFFICIAL — platform, snapshot 2026-09-26]`.
 **Duration:** 8s · **Resolution:** 1080p · **Audio:** ✅ Native · **Aspect:** 16:9 / 9:16
 **Best for:** Fast, good-quality video with audio · volume content · rapid prototyping
 **Stable model**, optimized for speed. Same audio capabilities as Veo 3. Use when Veo 3 quality is sufficient and generation speed matters.
@@ -1217,7 +1222,8 @@ video editing with native audio." `mode` is **required**: `text-to-video` / `ima
 `reference-to-video` / `edit`. `duration` 3–10 s (default 8) — **ignored in `edit`, which uses the
 source video's duration capped at 30 s**. `resolution` 360p / 720p (default) / 1080p / 4k. Aspect
 16:9 / 9:16. Roles `start_image`, `end_image`, `image_references`, `video_references`. Gemini Omni
-Flash 1.0 (`gemini_omni`) remains live alongside it.
+Flash 1.0 (`gemini_omni`) was dropped from models_explore on the 2026-12-11 snapshot (the CLI still
+answers it); the catalog now lists Gemini Omni Flash 1.1 and 1.2 (`gemini_omni_flash_1_2`).
 
 ### MiniMax H3 and H3 Max
 - **MiniMax H3** (`minimax_h3`) — "Multimodal video generation with keyframes or image/video/audio

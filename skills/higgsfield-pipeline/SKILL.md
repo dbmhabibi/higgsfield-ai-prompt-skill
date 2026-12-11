@@ -10,7 +10,7 @@ user-invocable: true
 metadata:
   tags: [higgsfield, pipeline, workflow, chain, production, multi-shot, short-film, popcorn, recast]
   version: 3.6.2
-  updated: 2026-09-26
+  updated: 2026-12-11
   parent: higgsfield
 ---
 
@@ -585,7 +585,7 @@ Add speech or audio performance to any video clip:
 
 **Lipsync Studio:** Upload video + audio → lips sync to the audio
 **Kling 3.0:** Generate video with native audio already embedded (most seamless)
-**Kling Avatars 2.0:** Create a talking avatar from a single image — not in the API catalog as of the 2026-09-26 snapshot; may be UI-only — verify in the live UI before recommending. Catalog route: **Seedance 1.5 Pro** from one start image with native audio (`seedance1_5`: `start_image`, `generate_audio`; the best-lip-sync pick in `higgsfield-models` § Video Models — Comparison)
+**Kling Avatars 2.0:** Create a talking avatar from a single image — not in the API catalog as of the 2026-09-26 snapshot; may be UI-only — verify in the live UI before recommending. Catalog route: **Seedance 2.0** from one start image with native audio (`seedance_2_0`: `start_image`, `generate_audio`). The earlier pick, Seedance 1.5 Pro (`seedance1_5`), was retired on the 2026-12-11 snapshot
 
 ```
 When to use each:

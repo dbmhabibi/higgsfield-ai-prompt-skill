@@ -5,7 +5,7 @@ user-invocable: true
 metadata:
   tags: [higgsfield, 3d, glb, mesh, image-to-3d, multi-view, text-to-3d, rigging, animation, remesh, retexture, 3d-body, 3d-jutsu, scene-builder, blender, turnaround, staging-reference]
   version: 1.0.0
-  updated: 2026-09-26
+  updated: 2026-12-11
   parent: higgsfield
 ---
 
@@ -72,8 +72,10 @@ them.
 | Text → 3D | `tripo_3d` | Text to 3D · *(provider, description and tags blank in the snapshot)* | prompt |
 | Rig an existing mesh | `3d_rigging` | 3D Rigging · Meshy | `model_url` (a GLB) |
 | Rig an existing mesh | `meshy_rigging` | 3D Rigging · Meshy | `model_url` (a GLB) |
-| Remesh | `meshy_v5_remesh` | Meshy 5 Remesh · Meshy | `model_url` |
-| Retexture | `meshy_v5_retexture` | Meshy 5 Retexture · Meshy | `model_url` + text or image style |
+| Remesh | `tripo_remesh` | Tripo Remesh · Tripo | `model_url`; `face_limit` 500–20,000; `quad` (FBX) |
+| Retexture | `meshy_v7_retexture` | Meshy 7 Retexture · Meshy | `model_url` + text or image style; `texture_resolution` 2k / 4k / 8k |
+| Retexture (2K, lighter) | `meshy_v6_lite_retexture` | Meshy 6 Lite Retexture · Meshy | `model_url` + text or image style |
+| Retexture from 1–4 images | `meshy_n1_retexture` | Meshy N1 Retexture · Meshy | `model_url` + `image_style_url` / `multiview_image_urls` |
 | Human body → 3D | `sam_3_3d_body` | 3D Body · Meta | 1 photo of people (role `image_references`) |
 
 **Three duplicate pairs.** `image_to_3d` / `meshy_image_to_3d`, `multi_image_to_3d` /
@@ -89,17 +91,17 @@ the pairs share a backend is not stated anywhere — do not claim it.
 |---|---|---|
 | One image, **one object in a busy frame** — lift just that object | `sam_3_3d` | "Lift a single image of an object"; the only image→3D model that takes a `prompt` — "to disambiguate which object to lift"; `detection_threshold` 0–1; `export_textured_glb:false` for a white mesh |
 | One image, texture + PBR + rig + animation in one job | `image_to_3d` | Optional texturing, PBR, rigging, animation. **`should_texture` defaults OFF** |
-| Same, with a low-poly geometry mode or higher-fidelity geometry | `meshy_v7_image_to_3d` | `model_type` standard / lowpoly; `ultra_mode` ("higher-fidelity geometry and finer surface detail"); **`should_texture` defaults ON** |
+| Same, with higher-fidelity geometry | `meshy_v7_image_to_3d` | `model_type` standard only (lowpoly dropped on the 2026-12-11 snapshot — for low-poly use `hyper3d_lowpoly_image_to_3d`); `ultra_mode` ("higher-fidelity geometry and finer surface detail"); **`should_texture` defaults ON** |
 | Face-count control, quads, real-world scale, orientation matched to the photo | `tripo_h3_1_image_to_3d` | `face_limit` 1,000–2,000,000; `quad`; `auto_size`; `orientation: align_image`; `texture_alignment` |
 | Geometry-only or low-poly output | `hunyuan3d_v3_image_to_3d` | `generate_type` Normal / LowPoly / Geometry; `face_count` 40,000–1,500,000 (default 500,000). The densest ceiling in the catalog is Tripo H3.1's `face_limit` (up to 2,000,000) |
 | **2–4 views** of the same subject | `multi_image_to_3d` | "More views = better geometric accuracy"; same feature set as `image_to_3d` |
 | 2–4 views, Tripo controls | `tripo_h3_1_multiview_to_3d` | "2 to 4 ordered views" — the order convention is **not** in the schema; check the model page before relying on it |
-| Only a description | `meshy_v6_text_to_3d` | `mode` preview (geometry only) / full (textures); lowpoly; can rig + animate |
+| Only a description | `meshy_v6_text_to_3d` | `mode` preview (geometry only) / full (textures); `model_type` standard only (lowpoly dropped 2026-12-11 — `hyper3d_lowpoly_text_to_3d` for low-poly); can rig + animate |
 | Only a description, Tencent | `hunyuan3d_v3_1_text_to_3d` | `mode` std ("rapid") / pro ("higher-quality"); PBR, `generate_type`, `face_count` are **pro-only** |
 | Only a description, with a negative prompt | `tripo_3d` | `negative_prompt`; texture + PBR default ON; `texture_quality` / `geometry_quality` standard / detailed |
 | A mesh that needs a skeleton | `3d_rigging` | Takes `model_url`, not images |
-| A mesh with bad topology or the wrong size / pivot | `meshy_v5_remesh` | `topology` triangle / quad; `target_polycount` 100–300,000; `resize_height`; `origin_at` bottom / center |
-| A mesh that needs a new surface | `meshy_v5_retexture` | `text_style_prompt` or `image_style_url` (image wins when both are set); `enable_original_uv` default ON |
+| A mesh with bad topology | `tripo_remesh` | `face_limit` 500–20,000; `quad` for quads (FBX), else triangles (GLB); `bake`. (`meshy_v5_remesh`, with resize / pivot controls, was retired on the 2026-12-11 snapshot — no successor sets size or pivot) |
+| A mesh that needs a new surface | `meshy_v7_retexture` | `text_style_prompt` or `image_style_url`; `enable_original_uv`; `enable_pbr`; `texture_resolution` 2k / 4k / 8k (replaces `meshy_v5_retexture`, retired 2026-12-11; check `../../specs/3d-model-specs.yaml` for defaults) |
 | A photo of a person — body shape + pose | `sam_3_3d_body` | "Reconstruct human body shape and pose as a GLB"; per-person PLY meshes, 3D keypoints, Meta Human Representation (MHR) metadata |
 
 When unsure, the connector's own instruction is to call `models_explore(action:'recommend')`
@@ -120,7 +122,7 @@ What that means in practice (the first three lines restate the schema; the rest 
 - **Fix it in 2D, then lift it.** A missing prop, the wrong jacket, an empty hand — all
   of it is an image edit before it is a 3D job. There is no mesh-side "add a sword".
 - **Retexturing is the one post-hoc surface change** the catalog offers
-  (`meshy_v5_retexture`); geometry changes go back to the image.
+  (`meshy_v7_retexture` and its siblings); geometry changes go back to the image.
 - The image-side tools for that edit are the image sub-skills this library already has —
   `../higgsfield-gpt-image-2/SKILL.md` (reference sheets, edits) and
   `../../templates/ad-asset-prep.md` (prop three-views, product sheets).
@@ -182,7 +184,7 @@ constraint; breaking one rejects the job.
 | `meshy_v6_text_to_3d` | texture options (`texture_prompt`, `texture_image_url`, `enable_pbr`) require `mode=full`; `rigging_height_meters` requires `enable_rigging=true` |
 | `hunyuan3d_v3_1_text_to_3d` | in `mode=std`: prompt ≤ 200 characters, no `generate_type`, no `face_count`, no `enable_pbr` (PBR needs `pro`); `enable_pbr` is ignored with `generate_type=Geometry` |
 | `hunyuan3d_v3_image_to_3d` | `enable_pbr` unsupported with `generate_type=Geometry`; `polygon_type=quadrilateral` requires `generate_type=LowPoly` |
-| `meshy_v5_retexture` | `text_style_prompt` or `image_style_url` is required |
+| `meshy_v7_retexture` / `meshy_v6_lite_retexture` | expect `text_style_prompt` or `image_style_url` (as on the retired `meshy_v5_retexture`) — confirm with `higgsfield model get` |
 | `tripo_h3_1_*` | "Enabling PBR also enables textures" (schema description) |
 
 **Two defaults that bite:** `image_to_3d` / `multi_image_to_3d` return an **untextured**

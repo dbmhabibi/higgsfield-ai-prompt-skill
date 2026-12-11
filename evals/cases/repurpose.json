@@ -28,16 +28,15 @@
       ]
     },
     {
-      "id": "repurpose-clipify-one-url",
-      "description": "Clipify takes exactly one YouTube URL per job; several sources = several jobs (video snapshot 2026-09-26)",
+      "id": "repurpose-clipify-retired",
+      "description": "Clipify was retired (absent from models_explore and the CLI on the 2026-12-11 snapshot); a Clipify request is told so and pointed at Shorts Studio, not given Clipify params. Replaces repurpose-clipify-one-url",
       "request": "Clip these three YouTube videos into subtitled shorts with Clipify.",
-      "response": "Routing to higgsfield-repurpose (§ Clipify).\n\nClipify takes exactly one URL per job, so this is three Clipify jobs — one per video, each with `urls: [\"<one link>\"]`.\n\nPer job: `clips_num: 10` (1–20), `clip_aspect: 9:16`, `subtitle_font: montserrat`, `subtitle_case: upper`, `subtitle_position: bottom`, `track_face_crop: true`. Preflight each with `get_cost: true` — the snapshot publishes no price. Only clip videos you own or have the rights to.",
+      "response": "Routing to higgsfield-repurpose (§ Clipify).\n\nClipify is **retired** — it is gone from the Higgsfield catalog and the CLI as of the 2026-12-11 snapshot, so there is no Clipify job to submit. If you have the source videos as files, Shorts Studio restyles one uploaded 4–120s video into a set of short-form clips from a style preset (`shorts_studio_create` is paid — preflight it with `get_cost: true`); otherwise cut the clips outside Higgsfield. Only use videos you own or have the rights to.",
       "assertions": [
         { "type": "regex_present", "pattern": "^Routing to higgsfield-repurpose" },
-        { "type": "regex_present", "pattern": "(?i)one URL per job" },
-        { "type": "regex_absent", "pattern": "urls: \\[[^\\]]*,[^\\]]*\\]" },
-        { "type": "preset_names_valid", "source": "specs/models_explore_snapshot_2026-09-26.json",
-          "names": ["clips_num", "clip_aspect", "subtitle_font", "montserrat", "subtitle_case", "track_face_crop"] }
+        { "type": "regex_present", "pattern": "(?i)clipify is \\*\\*retired\\*\\*" },
+        { "type": "regex_absent", "pattern": "urls: \\[|clips_num" },
+        { "type": "regex_present", "pattern": "Shorts Studio" }
       ]
     },
     {

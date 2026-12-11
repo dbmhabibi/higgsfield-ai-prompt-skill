@@ -498,10 +498,14 @@ def test_qualified_mode_labels_stay_excluded(label):
 
 
 def test_bullet_header_fast_1080p_fails_end_to_end():
+    # Against the committed specs: models_explore lists seedance_2_0 mode std only
+    # since the 2026-12-11 snapshot, so a bullet-declared `fast` header fails as
+    # mode-not-supported (the fast→no-1080p constraint is pinned by the fixture
+    # test test_seedance_fast_1080p_fails above).
     text = "- Mode: fast\n- Resolution: 1080p\n\n" + CLEAN
     r = subprocess.run([sys.executable, str(LINT), "--model", "seedance_2_0", text],
                        capture_output=True, text=True)
-    assert r.returncode == 1 and "mode-constraint" in r.stdout, r.stdout
+    assert r.returncode == 1 and "mode-not-supported" in r.stdout, r.stdout
 
 
 # ── v3.37.0 review: the platform-rule bridge never goes silent ──────────────
